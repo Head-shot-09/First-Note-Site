@@ -1,0 +1,44 @@
+body {
+    background-color: rgb(44, 38, 38);
+    color: white;
+    margin: 0;
+}
+
+header {
+    text-align: center;
+}
+/* The side bar */
+
+#layout {
+    display : flex;
+    flex-direction: row;
+    min-height: 100vh;
+}
+
+#navigation{
+    background-color: white;
+    margin: 0;
+    padding: 0;
+    width: 200px;
+}
+
+/* Takes the remaining space  */
+#main {
+    flex: 1;
+}
+#navigation ul{
+    margin: 0;
+    padding: 0;
+}
+
+#navigation li{
+    display: block;
+    background-color: rgb(25, 131, 167);
+    width: 200px;
+    height:60px;
+
+    text-align: center;
+    margin-bottom: 5px;
+    margin-top: 5px;
+}   
+
