@@ -42,7 +42,7 @@ header {
     margin-top: 5px;
 }   
 
-#page {
+.pages {
     height: 150px;
     width: 520px;
     border: 2px solid white;
