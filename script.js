@@ -66,7 +66,8 @@ function submit_note(){
         //Saves the new page into the local storage
     save_note(note_book);
         //  Displays the page using html elements 
-    render_note();
+    render_page();
+    render_button();
         // Disables all the options again
     cancel_note();
     console.log(load_notes());
@@ -91,25 +92,23 @@ cancel_content.onclick = cancel_note;
 submit_content.onclick = submit_note;
 
 // Displays the data from the notes to the site
-function render_note(){
+function render_button(){
+    
     //  Will apply the method to all the elements of the array 
     note_book.forEach(note => {
-        const new_section = document.createElement("section");
-            // Displaying the data with their respective tags
-        new_section.innerHTML = `
-            <h2 id="${note.id}">${note.title}</h2> 
-            <p id="${note.id}">${note.content}</p>
-        `;
+    
+        // const new_section = document.createElement("section");
+        //     // Displaying the data with their respective tags
+        // new_section.innerHTML = `
+        //     <h2 id="${note.id}">${note.title}</h2> 
+        //     <p id="${note.id}">${note.content}</p>
+        // `;
 
-        new_section.classList.add("pages");
-        pages_container.appendChild(new_section); 
+        // new_section.classList.add("pages");
+        // // pages_container.appendChild(new_section); 
 
             //  Making a new button in order to select the note edit it 
         const new_li = document.createElement("li");
-        // const li_button = document.createElement("button");
-        // li_button.classList.add("note-button");
-        // li_button.id = note.id;
-        // li_button.textContent = note.title;
 
         new_li.innerHTML = `
             <button id="${note.id}">${note.title}</button>
@@ -120,6 +119,20 @@ function render_note(){
     });
     
 }
+
+function render_page(){
+    note_book = load_notes();
+    const new_section = document.createElement("section");
+            // Displaying the data with their respective tags
+    new_section.innerHTML = `
+        <h2 id="${note_book[note_book.length - 1].id}">${note_book[note_book.length - 1].title}</h2> 
+        <p id="${note_book[note_book.length - 1].id}">${note_book[note_book.length - 1].content}</p>
+    `;
+
+    new_section.classList.add("pages");
+    pages_container.appendChild(new_section); 
+}
+
 
 //  Makes sure that the notes which are made are visible even after refesh
 function display_note(){
