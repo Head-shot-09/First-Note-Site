@@ -26,6 +26,9 @@ cancel_content.style.display = "none";
 let note_book = load_notes();
 console.log(load_notes());
 
+//  Renders the existing notes  (latest page and all the buttons) if they exist
+display_note();
+
 // Adds a note
 function add_note(){
     //  Makes sure to clear the inputs
@@ -66,8 +69,8 @@ function submit_note(){
         //Saves the new page into the local storage
     save_note(note_book);
         //  Displays the page using html elements 
-    render_page();
-    render_button();
+    render_new_page();
+    render_new_button();
         // Disables all the options again
     cancel_note();
     console.log(load_notes());
@@ -91,22 +94,10 @@ function cancel_note(){
 cancel_content.onclick = cancel_note;
 submit_content.onclick = submit_note;
 
-// Displays the data from the notes to the site
+// Renders the buttons each note on the side for easier access
 function render_button(){
-    
     //  Will apply the method to all the elements of the array 
     note_book.forEach(note => {
-    
-        // const new_section = document.createElement("section");
-        //     // Displaying the data with their respective tags
-        // new_section.innerHTML = `
-        //     <h2 id="${note.id}">${note.title}</h2> 
-        //     <p id="${note.id}">${note.content}</p>
-        // `;
-
-        // new_section.classList.add("pages");
-        // // pages_container.appendChild(new_section); 
-
             //  Making a new button in order to select the note edit it 
         const new_li = document.createElement("li");
 
@@ -116,32 +107,87 @@ function render_button(){
 
         new_li.classList.add("nav-options");
         navigation_element.appendChild(new_li);
-    });
-    
+    }); 
 }
 
-function render_page(){
+//  Renders and displays all the pages of the note book array
+function render_note(){
+    note_book.forEach(note => {
+        const new_section = document.createElement("section");
+            // Displaying the data with their respective tags
+        new_section.innerHTML = `
+            <h2 id="${note.id}">${note.title}</h2> 
+            <p id="${note.id}">${note.content}</p>
+
+            <button id="${note.id}" class="page-options">List</button>
+            <button id="${note.id}" class="page-options">Text</button>
+            <button id="${note.id}" class="page-options">Edit</button>
+            <button id="${note.id}" class="page-options">Delete Note</button>
+            
+        `;
+
+        new_section.classList.add("pages");
+        pages_container.appendChild(new_section); 
+    })
+}
+
+//  Adds a new button to the side bar
+function render_new_button(){
+        note_book = load_notes();
+
+        //  Making a new button in order to select the note edit it 
+        const new_li = document.createElement("li");
+
+        new_li.innerHTML = `
+            <button id="${note_book[note_book.length - 1].id}">${note_book[note_book.length - 1].title}</button>
+        `;    
+
+        new_li.classList.add("nav-options");
+        navigation_element.appendChild(new_li);  
+}
+//  Adds a new page to the main screen
+function render_new_page(){
     note_book = load_notes();
     const new_section = document.createElement("section");
             // Displaying the data with their respective tags
     new_section.innerHTML = `
         <h2 id="${note_book[note_book.length - 1].id}">${note_book[note_book.length - 1].title}</h2> 
         <p id="${note_book[note_book.length - 1].id}">${note_book[note_book.length - 1].content}</p>
+
+        <button id="${note_book[note_book.length - 1].id}" class="page-options">List</button>
+        <button id="${note_book[note_book.length - 1].id}" class="page-options">Text</button>
+        <button id="${note_book[note_book.length - 1].id}" class="page-options">Edit</button>
+        <button id="${note_book[note_book.length - 1].id}" class="page-options">Delete Note</button>
     `;
 
     new_section.classList.add("pages");
     pages_container.appendChild(new_section); 
 }
 
+// Renders and displays the page I want it to display
+function render_page(){
+   
+}
 
 //  Makes sure that the notes which are made are visible even after refesh
 function display_note(){
     if(note_book.length > 0){
         render_note();
+        render_button();
     } else {
         return;
     }
 }
+
+
+function use_list(){
+
+}
+
+function use_text(){
+
+}
+
 //  To edit an already existing note
 function edit_note(){
 
@@ -161,5 +207,3 @@ function load_notes(){
 function save_note(notes){
     return localStorage.setItem("notes", JSON.stringify(notes));
 }
-
-
