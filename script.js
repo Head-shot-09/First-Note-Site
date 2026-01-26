@@ -8,8 +8,9 @@ const cancel_content = document.getElementById("cancel");
 //  To display error message
 const error_msg = document.getElementById("error-label");
 
-//  The container of all pages
+//  The container of notes and all pages
 const pages_container = document.getElementById("pages-container");
+const note_container = document.getElementById("note-container");
 
 //  User input, both title , its content and more navigation
 const title_element = document.getElementById("title-input"); 
@@ -165,9 +166,35 @@ function render_new_page(){
 }
 
 // Renders and displays the page I want it to display
-function render_page(){
+function render_page(note){
+    pages_container.innerHTML = "";
+   let section_page = document.createElement("section");
    
+   section_page.innerHTML = `
+        <h2 id="${note.id}">${note.title}</h2> 
+        <p id="${note.id}">${note.content}</p>
+
+        <button id="${note.id}" class="page-options">List</button>
+        <button id="${note.id}" class="page-options">Text</button>
+        <button id="${note.id}" class="page-options">Edit</button>
+        <button id="${note.id}" class="page-options">Delete Note</button>
+   `
+    section_page.classList.add("pages");
+    pages_container.appendChild(section_page);
 }
+
+pages_container.addEventListener("click", function(event){
+    const clicked_button = event.target;
+    console.log("The event thingy is wokring");
+    console.log(event.target);
+    for(let i=0; i < note_book.length; i++) {
+        if(clicked_button.id == note_book[i].page_id){
+            console.log("You have clicked " + note_book[i]);
+            console.log(element.id);
+            render_note(note_book[i]);
+        }
+    }
+});
 
 //  Makes sure that the notes which are made are visible even after refesh
 function display_note(){
