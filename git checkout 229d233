@@ -1,0 +1,10 @@
+[33m49c4c1f[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmaster[m[33m)[m Made a render pagefunction which renders a specific page you want, trying to make the buttons work
+[33m229d233[m Polished the code a lil bit, added few functions, added buttons on each page, fixed the stacking problems by separating individual note rendering and complete note rendering.
+[33m0e52268[m In the middalae of making a new pwage aloader if that makes sense
+[33mf7213a5[m Added submit and cancel buttons, added a msg for error when saved without any content for note mkaing, added a button on the nav bar for easier access to the note for edithing and such
+[33m9743f92[m The core of the functio has been made to work, added a new save button, connected few function and added a placeholder for new functions.
+[33m71acf06[m Assinged the note book data to their respective elements
+[33m095956d[m Made few functions to work with, understood huge part of the idea behind its function
+[33m7cf4da3[m Tried to add features,failed
+[33m0408aba[m Started on Js, need to know the logical stuff now
+[33m97cb012[m Done with the base Settings options

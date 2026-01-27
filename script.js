@@ -58,7 +58,7 @@ function submit_note(){
     }
         // Creates a new page
     let new_page = {
-        "page_id" : Date.now(),
+        "id" : Date.now(),
         "title" : title,
         "content" : content,
     }
@@ -103,10 +103,11 @@ function render_button(){
         const new_li = document.createElement("li");
 
         new_li.innerHTML = `
-            <button id="${note.id}">${note.title}</button>
+            <button data-note-id ="${note.id}">${note.title}</button>
         `;    
 
         new_li.classList.add("nav-options");
+        new_li.classList.add("title-button");
         navigation_element.appendChild(new_li);
     }); 
 }
@@ -120,12 +121,13 @@ function render_note(){
             <h2 id="${note.id}">${note.title}</h2> 
             <p id="${note.id}">${note.content}</p>
 
-            <button id="${note.id}" class="page-options">List</button>
-            <button id="${note.id}" class="page-options">Text</button>
-            <button id="${note.id}" class="page-options">Edit</button>
-            <button id="${note.id}" class="page-options">Delete Note</button>
-            
-        `;
+        <div data-note-id = "${note.id}" class = "page">
+            <button class="page-options" data-action = "list"> List</button>
+            <button class="page-options" data-action = "text" >Text</button>
+            <button class="page-options" data-action = "edit" >Edit</button>
+            <button class="page-options" data-action = "delete" >Delete Note</button>
+        </div>
+    `;
 
         new_section.classList.add("pages");
         pages_container.appendChild(new_section); 
@@ -140,10 +142,11 @@ function render_new_button(){
         const new_li = document.createElement("li");
 
         new_li.innerHTML = `
-            <button id="${note_book[note_book.length - 1].id}">${note_book[note_book.length - 1].title}</button>
+            <button data-note-id ="${note_book[note_book.length - 1].id}">${note_book[note_book.length - 1].title}</button>
         `;    
 
         new_li.classList.add("nav-options");
+        new_li.classList.add("title-button");
         navigation_element.appendChild(new_li);  
 }
 //  Adds a new page to the main screen
@@ -155,10 +158,12 @@ function render_new_page(){
         <h2 id="${note_book[note_book.length - 1].id}">${note_book[note_book.length - 1].title}</h2> 
         <p id="${note_book[note_book.length - 1].id}">${note_book[note_book.length - 1].content}</p>
 
-        <button id="${note_book[note_book.length - 1].id}" class="page-options">List</button>
-        <button id="${note_book[note_book.length - 1].id}" class="page-options">Text</button>
-        <button id="${note_book[note_book.length - 1].id}" class="page-options">Edit</button>
-        <button id="${note_book[note_book.length - 1].id}" class="page-options">Delete Note</button>
+       <div data-note-id = "${note_book[note_book.length - 1].id}" class="page">
+            <button class="page-options" data-action = "list" >List</button>
+            <button class="page-options" data-action = "text" >Text</button>
+            <button class="page-options" data-action = "edit" >Edit</button>
+            <button class="page-options" data-action = "delete" >Delete Note</button>
+        </div>
     `;
 
     new_section.classList.add("pages");
@@ -174,30 +179,53 @@ function render_page(note){
         <h2 id="${note.id}">${note.title}</h2> 
         <p id="${note.id}">${note.content}</p>
 
-        <button id="${note.id}" class="page-options">List</button>
-        <button id="${note.id}" class="page-options">Text</button>
-        <button id="${note.id}" class="page-options">Edit</button>
-        <button id="${note.id}" class="page-options">Delete Note</button>
-   `
+        <div data-note-id = "${note.id}" class = "page">
+            <button class="page-options" data-action = "list"> List</button>
+            <button class="page-options" data-action = "text" >Text</button>
+            <button class="page-options" data-action = "edit" >Edit</button>
+            <button class="page-options" data-action = "delete" >Delete Note</button>
+        </div>
+    `
     section_page.classList.add("pages");
     pages_container.appendChild(section_page);
 }
 
-pages_container.addEventListener("click", function(event){
-    const clicked_button = event.target;
-    console.log("The event thingy is wokring");
-    console.log(event.target);
-    for(let i=0; i < note_book.length; i++) {
-        if(clicked_button.id == note_book[i].page_id){
-            console.log("You have clicked " + note_book[i]);
-            console.log(element.id);
-            render_note(note_book[i]);
-        }
+//  Uses eventListener to check which element is clicked, 
+//  checks the action of the button from element, if it matches the note id is send to the function to perform its task
+//  Ex. user clicks the button "delete" : the "page" finds from which note its taken,
+//  the "pageid " finds the id of that Page, 
+//  the "pageacion" finds what action does the clicked button do.
+//  and finally we use if to send that Id to the respected function.
+pages_container.addEventListener("click", function(event){ 
+
+    if (!event.target.classList.contains("page-options")) {
+        return;
     }
+    //  Assinging the variables
+    const page = event.target.closest(".page");
+    const page_id = page.dataset.noteId;
+    const page_action = event.target.dataset.action;
+
+    console.log("The clicked noteId is : " + page_id);
+    console.log("The action of the page is : " + page_action);
+
+    //  Checks the action and sends the Id to the respected function
+    if(page_action == "list"){
+        use_list(page_id);
+    } else if(page_action == "text"){
+        use_text(page_id);
+    } else if(page_action == "edit"){
+        edit_note(page_id);
+    } else if(page_action == "delete"){
+        confirmation(page_id);  //  This'll ask before deleting the note
+    }
+    
 });
 
 //  Makes sure that the notes which are made are visible even after refesh
 function display_note(){
+    pages_container.innerHTML = "";
+    document.querySelectorAll(".title-button").forEach(button => button.remove());
     if(note_book.length > 0){
         render_note();
         render_button();
@@ -208,22 +236,42 @@ function display_note(){
 
 
 function use_list(){
-
+    console.log("---");
+    console.log("The List functions is being called");
 }
 
 function use_text(){
-
+    console.log("---");
+    console.log("The Text functions is being called");
 }
 
 //  To edit an already existing note
 function edit_note(){
+    console.log("---");
+    console.log("The Edit functions is being called");
+}
 
+//  Confirmation Message before deleting 
+function confirmation(note_id){
+    error_msg.textContent = "the Confirmation function isn't finished";
+    delete_note(note_id);
 }
 
 //  To delete a selected note 
-function delete_note(){
+function delete_note(note_id){
 
-}
+    note_id = Number(note_id);
+    console.log("---");
+    console.log("The Delete functions is being called");
+    
+    note_book = note_book.filter(function(note){
+        return note.id !== note_id;
+    })
+    
+    save_note(note_book);
+    display_note();
+    console.log(load_notes());
+}   
 
 // Loads the notes
 function load_notes(){
