@@ -118,8 +118,8 @@ function render_note(){
         const new_section = document.createElement("section");
             // Displaying the data with their respective tags
         new_section.innerHTML = `
-            <h2 id="${note.id}">${note.title}</h2> 
-            <p id="${note.id}">${note.content}</p>
+            <h2 id="${note.id}" class= "title">${note.title}</h2> 
+            <p id="${note.id}" class= "content">${note.content}</p>
 
         <div data-note-id = "${note.id}" class = "page">
             <button class="page-options" data-action = "list"> List</button>
@@ -155,8 +155,8 @@ function render_new_page(){
     const new_section = document.createElement("section");
             // Displaying the data with their respective tags
     new_section.innerHTML = `
-        <h2 id="${note_book[note_book.length - 1].id}">${note_book[note_book.length - 1].title}</h2> 
-        <p id="${note_book[note_book.length - 1].id}">${note_book[note_book.length - 1].content}</p>
+        <h2 id="${note_book[note_book.length - 1].id}" class= "title">${note_book[note_book.length - 1].title}</h2> 
+        <p id="${note_book[note_book.length - 1].id}" class= "content">${note_book[note_book.length - 1].content}</p>
 
        <div data-note-id = "${note_book[note_book.length - 1].id}" class="page">
             <button class="page-options" data-action = "list" >List</button>
@@ -176,8 +176,8 @@ function render_page(note){
    let section_page = document.createElement("section");
    
    section_page.innerHTML = `
-        <h2 id="${note.id}">${note.title}</h2> 
-        <p id="${note.id}">${note.content}</p>
+        <h2 id="${note.id}" class= "title">${note.title}</h2> 
+        <p id="${note.id}" class= "content">${note.content}</p>
 
         <div data-note-id = "${note.id}" class = "page">
             <button class="page-options" data-action = "list"> List</button>
@@ -201,6 +201,7 @@ pages_container.addEventListener("click", function(event){
     if (!event.target.classList.contains("page-options")) {
         return;
     }
+    console.log(event.target);
     //  Assinging the variables
     const page = event.target.closest(".page");
     const page_id = page.dataset.noteId;
@@ -234,21 +235,47 @@ function display_note(){
     }
 }
 
-
+//  Allows you to use Lists with checkboxes
 function use_list(){
     console.log("---");
     console.log("The List functions is being called");
 }
 
+//  Allows you to use Text (Default)
 function use_text(){
     console.log("---");
     console.log("The Text functions is being called");
 }
 
 //  To edit an already existing note
-function edit_note(){
+function edit_note(note_id){
+    //  The note_id is a string So
+    note_id = Number(note_id);
     console.log("---");
     console.log("The Edit functions is being called");
+
+    let title = "";
+    let content = "";
+    for(let i=0; i < note_book.length; i++){
+        if(note_id === note_book[i].id){
+            title = note_book[i].title;
+            content = note_book[i].content;
+            break;
+        }
+    }
+    console.log("The title of the page to be editied :" + title );
+    //  Showes all the options for note editing
+    submit_content.style.display = "inline";
+    cancel_content.style.display = "inline";
+    title_element.style.display = "block";
+    content_element.style.display = "block";
+
+    //  Old title and content already loaded
+    title_element.value = title;
+    content_element.value = content;
+    
+    //  Deletes the note and removes it from display
+    delete_note(note_id);
 }
 
 //  Confirmation Message before deleting 
