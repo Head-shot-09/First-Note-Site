@@ -103,11 +103,12 @@ function render_button(){
         const new_li = document.createElement("li");
 
         new_li.innerHTML = `
-            <button data-note-id ="${note.id}">${note.title}</button>
+            <button data-note-id ="${note.id}" class="page-button" data-action="main-page">${note.title}</button>
         `;    
 
         new_li.classList.add("nav-options");
         new_li.classList.add("title-button");
+        new_li.dataset.id = note.id;
         navigation_element.appendChild(new_li);
     }); 
 }
@@ -187,6 +188,7 @@ function render_page(note){
         </div>
     `
     section_page.classList.add("pages");
+    section_page.id = note.id;
     pages_container.appendChild(section_page);
 }
 
@@ -223,6 +225,7 @@ pages_container.addEventListener("click", function(event){
     
 });
 
+
 //  Makes sure that the notes which are made are visible even after refesh
 function display_note(){
     pages_container.innerHTML = "";
@@ -239,6 +242,7 @@ function display_note(){
 function use_list(){
     console.log("---");
     console.log("The List functions is being called");
+    
 }
 
 //  Allows you to use Text (Default)
@@ -308,4 +312,57 @@ function load_notes(){
 // Saves the notes
 function save_note(notes){
     return localStorage.setItem("notes", JSON.stringify(notes));
+}
+
+//  To find the clicked title
+navigation_element.addEventListener("click", function(event){ 
+
+    if (!event.target.classList.contains("page-button")) {
+        return;
+    }
+    console.log(event.target);
+    //  Assinging the variables
+    const nav_area = event.target.closest(".page-button");
+    const button_id = nav_area.dataset.noteId;
+    const button_action = event.target.dataset.action;
+
+    console.log("The clicked title's id  is : " + button_id);
+    console.log("The action of the button is : " + button_action);
+
+    //  Checks the action and sends the Id to the respected function
+    if(button_action == "main-page"){
+        open_main_page(button_id);
+    } else if(button_action == "add-page"){
+        add_note();
+    } else if(button_action == "to-settings"){
+        console.log("---");
+        console.log("You are going to settings now");
+    } else if(button_action == "go-home"){
+        // home();
+    
+});
+
+//  To open a selected note 
+function open_main_page(note_id){
+    //  note_id is a string 
+    note_id = Number(note_id);
+    let selected_note;
+    console.log("---");
+    console.log("Opening the page");
+
+    //  Clears the whole display
+    pages_container.innerHTML = "";
+    
+    // Renders the selected note
+    for(let i=0; i < note_book.length; i++){
+        if(note_id === note_book[i].id) {
+           selected_note = note_book[i];
+            break;
+        }
+    }
+    render_page(selected_note);
+    let selected_section = document.getElementById(String(selected_note.id));
+    selected_section.classList.remove("page");
+    selected_section.classList.add("main-page");
+
 }
