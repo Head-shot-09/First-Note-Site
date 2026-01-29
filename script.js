@@ -30,6 +30,10 @@ console.log(load_notes());
 //  Renders the existing notes  (latest page and all the buttons) if they exist
 display_note();
 
+//  Checks if we in the home page or in a selected note
+let is_home_page = true;    //  Default is home page;
+
+
 // Adds a note
 function add_note(){
     //  Makes sure to clear the inputs
@@ -108,7 +112,7 @@ function render_button(){
 
         new_li.classList.add("nav-options");
         new_li.classList.add("title-button");
-        new_li.dataset.id = note.id;
+        new_li.dataset.noteId = note.id;
         navigation_element.appendChild(new_li);
     }); 
 }
@@ -131,6 +135,7 @@ function render_note(){
     `;
 
         new_section.classList.add("pages");
+        new_section.id = note.id;
         pages_container.appendChild(new_section); 
     })
 }
@@ -168,6 +173,7 @@ function render_new_page(){
     `;
 
     new_section.classList.add("pages");
+    new_section.id = note_book[note_book.length - 1].id;
     pages_container.appendChild(new_section); 
 }
 
@@ -221,6 +227,10 @@ pages_container.addEventListener("click", function(event){
         edit_note(page_id);
     } else if(page_action == "delete"){
         confirmation(page_id);  //  This'll ask before deleting the note
+    } else if(page_action == "confirm"){
+        confirm(page_id);
+    } else if(page_action == "cancel"){
+        cancel(page_id);
     }
     
 });
@@ -239,16 +249,78 @@ function display_note(){
 }
 
 //  Allows you to use Lists with checkboxes
-function use_list(){
+function use_list(note_id){
+    create_list(note_id);
+}
+
+//  Creates the list
+function create_list(note_id){
+
+    note_id = Number(note_id);
+
     console.log("---");
     console.log("The List functions is being called");
     
-}
+    const section_page = document.getElementById(String(note_id));
 
+    const list_container = document.createElement("div");
+    
+    list_container.classList.add("list-container");
+    list_container.classList.add("page");
+    list_container.dataset.noteId = note_id;
+
+    section_page.appendChild(list_container);
+
+    const input_list = document.createElement("input");
+    
+    input_list.classList.add("input-list");
+    input_list.type = "text";
+    input_list.placeholder = "Add a list..";
+    input_list.dataset.noteId = note_id;
+
+    const confirm_btn = document.createElement("button");
+
+    confirm_btn.classList.add("list-button");
+    confirm_btn.classList.add("page-options");
+    confirm_btn.textContent = "Add";
+    confirm_btn.dataset.noteId = note_id;
+    confirm_btn.dataset.action = "confirm";
+
+    const cancel_btn = document.createElement("button");
+
+    cancel_btn.classList.add("list-button");
+    cancel_btn.classList.add("page-options");
+    cancel_btn.textContent = "Cancel";
+    cancel_btn.dataset.noteId = note_id;
+    cancel_btn.dataset.action = "cancel";
+
+    list_container.appendChild(input_list);
+    list_container.appendChild(confirm_btn);
+    list_container.appendChild(cancel_btn);
+}
+function list_value(note_id){
+    const section_page = document.getElementById(String(note_id));
+
+
+      
+}
 //  Allows you to use Text (Default)
 function use_text(){
     console.log("---");
     console.log("The Text functions is being called");
+}
+
+function confirm(note_id){
+    return true;    //  It meanss confirm button is pressed
+}
+
+//  Cancels whatever's going on and comes back to home
+function cancel(note_id){
+    if(is_home_page){
+        home();
+    } else {
+        open_main_page(note_id);
+    }
 }
 
 //  To edit an already existing note
@@ -338,9 +410,17 @@ navigation_element.addEventListener("click", function(event){
         console.log("---");
         console.log("You are going to settings now");
     } else if(button_action == "go-home"){
-        // home();
-    
+        home();
+    }
 });
+
+//  Home
+function home(note_id){
+    if(!note_id){
+        is_home_page = true;
+    }
+    display_note();   
+}
 
 //  To open a selected note 
 function open_main_page(note_id){
@@ -349,6 +429,8 @@ function open_main_page(note_id){
     let selected_note;
     console.log("---");
     console.log("Opening the page");
+
+    is_home_page = false;    //  In a selected note
 
     //  Clears the whole display
     pages_container.innerHTML = "";
