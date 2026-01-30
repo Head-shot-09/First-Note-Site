@@ -20,7 +20,7 @@ const navigation_element = document.getElementById("home-nav");
 //  Hides the options until the add page button is pressed 
 title_element.style.display = "none";
 content_element.style.display = "none";
-submit_content.style.display = "none";
+submit_content.style.display = "none;"
 cancel_content.style.display = "none";
 
 //  Main note block, stores all of the notes in local storage.
@@ -65,6 +65,7 @@ function submit_note(){
         "id" : Date.now(),
         "title" : title,
         "content" : content,
+        "list" : []
     }
         //Adds the new page to the array "note_book"
     note_book.push(new_page);
@@ -227,8 +228,8 @@ pages_container.addEventListener("click", function(event){
         edit_note(page_id);
     } else if(page_action == "delete"){
         confirmation(page_id);  //  This'll ask before deleting the note
-    } else if(page_action == "confirm"){
-        confirm(page_id);
+    } else if(page_action == "add_list"){
+        list_value(page_id);
     } else if(page_action == "cancel"){
         cancel(page_id);
     }
@@ -238,6 +239,7 @@ pages_container.addEventListener("click", function(event){
 
 //  Makes sure that the notes which are made are visible even after refesh
 function display_note(){
+    error_msg.textContent = "";
     pages_container.innerHTML = "";
     document.querySelectorAll(".title-button").forEach(button => button.remove());
     if(note_book.length > 0){
@@ -284,7 +286,7 @@ function create_list(note_id){
     confirm_btn.classList.add("page-options");
     confirm_btn.textContent = "Add";
     confirm_btn.dataset.noteId = note_id;
-    confirm_btn.dataset.action = "confirm";
+    confirm_btn.dataset.action = "add_list";
 
     const cancel_btn = document.createElement("button");
 
@@ -299,10 +301,44 @@ function create_list(note_id){
     list_container.appendChild(cancel_btn);
 }
 function list_value(note_id){
+    note_id = Number(note_id);
+    note_book = load_notes();
+
     const section_page = document.getElementById(String(note_id));
+    const list_container = section_page.querySelector(".list-container");
+    const list_element = section_page.querySelector(".input-list");
 
+    let list_val = list_element.value.trim();
 
-      
+    let checkbox_label_id = `list-${note_id}`;
+    let new_list_checkbox = document.createElement("input");
+
+    new_list_checkbox.classList.add("list-text");
+    new_list_checkbox.type = "checkbox";
+    new_list_checkbox.id = checkbox_label_id;
+
+    let new_list = document.createElement("label");
+
+    new_list.classList.add("list-text");
+    new_list.htmlFor = checkbox_label_id;
+    new_list.textContent = list_val;
+
+    list_container.appendChild(new_list_checkbox);
+    list_container.appendChild(new_list);
+
+    for(let i=0; i < note_book.length; i++){
+        if(note_id === note_book[i].id){
+            note_book[i].list.push({
+                list_text : list_val,
+                checked : false
+            });
+            console.log("===");
+            console.log("The added list is : " + list_val);
+            break;
+        }
+    }
+
+    save_note(note_book);
 }
 //  Allows you to use Text (Default)
 function use_text(){
