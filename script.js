@@ -20,7 +20,7 @@ const navigation_element = document.getElementById("home-nav");
 //  Hides the options until the add page button is pressed 
 title_element.style.display = "none";
 content_element.style.display = "none";
-submit_content.style.display = "none;"
+submit_content.style.display = "none";
 cancel_content.style.display = "none";
 
 //  Main note block, stores all of the notes in local storage.
@@ -65,7 +65,10 @@ function submit_note(){
         "id" : Date.now(),
         "title" : title,
         "content" : content,
-        "list" : []
+        "list" : [{
+            list_string : "Your Lists",
+            checked : true
+        }]
     }
         //Adds the new page to the array "note_book"
     note_book.push(new_page);
@@ -124,8 +127,8 @@ function render_note(){
         const new_section = document.createElement("section");
             // Displaying the data with their respective tags
         new_section.innerHTML = `
-            <h2 id="${note.id}" class= "title">${note.title}</h2> 
-            <p id="${note.id}" class= "content">${note.content}</p>
+            <h2 class= "title"  >${note.title}  </h2> 
+            <p  class= "content">${note.content}</p>
 
         <div data-note-id = "${note.id}" class = "page">
             <button class="page-options" data-action = "list"> List</button>
@@ -133,10 +136,33 @@ function render_note(){
             <button class="page-options" data-action = "edit" >Edit</button>
             <button class="page-options" data-action = "delete" >Delete Note</button>
         </div>
+
     `;
+    //  A div element to store all the lists
+    const list_container = document.createElement("div");
+    
+    //  Checks whether an its an array or not to avoid an error
+    if(Array.isArray(note.list)){
+        note.list.forEach(list => {
+            list_checkbox = document.createElement("input");
+            list_text = document.createElement("label");
+
+            list_text.htmlFor = `list-${note.id}`;
+            list_text.textContent = list.list_string;
+
+            list_checkbox.classList.add("list-element")
+            list_checkbox.type = "checkbox";
+            list_checkbox.id = `list-${note.id}`;
+            list_checkbox.checked = list.checked;
+
+            list_container.appendChild(list_checkbox);
+            list_container.appendChild(list_text);
+        })
+    }
 
         new_section.classList.add("pages");
         new_section.id = note.id;
+        new_section.appendChild(list_container);
         pages_container.appendChild(new_section); 
     })
 }
@@ -181,9 +207,9 @@ function render_new_page(){
 // Renders and displays the page I want it to display
 function render_page(note){
     pages_container.innerHTML = "";
-   let section_page = document.createElement("section");
+   let new_section = document.createElement("section");
    
-   section_page.innerHTML = `
+   new_section.innerHTML = `
         <h2 id="${note.id}" class= "title">${note.title}</h2> 
         <p id="${note.id}" class= "content">${note.content}</p>
 
@@ -194,9 +220,31 @@ function render_page(note){
             <button class="page-options" data-action = "delete" >Delete Note</button>
         </div>
     `
-    section_page.classList.add("pages");
-    section_page.id = note.id;
-    pages_container.appendChild(section_page);
+
+    const list_container = document.createElement("div");
+    
+    if(Array.isArray(note.list)){
+        note.list.forEach(list => {
+            list_checkbox = document.createElement("input");
+            list_text = document.createElement("label");
+
+            list_checkbox.classList.add("list-element")
+            list_checkbox.type = "checkbox";
+            list_checkbox.htmlFor = `list-${note.id}`;
+            list_checkbox.checked = list.checked;
+
+            list_text.id = `list-${note.id}`;
+            list_text.textContent = list.list_string;
+
+            list_container.appendChild(list_checkbox);
+            list_container.appendChild(list_text);
+        })
+    }
+
+    new_section.classList.add("pages");
+    new_section.id = note.id;
+    new_section.appendChild(list_container);
+    pages_container.appendChild(new_section); 
 }
 
 //  Uses eventListener to check which element is clicked, 
@@ -313,7 +361,7 @@ function list_value(note_id){
     let checkbox_label_id = `list-${note_id}`;
     let new_list_checkbox = document.createElement("input");
 
-    new_list_checkbox.classList.add("list-text");
+    new_list_checkbox.classList.add("list-element");
     new_list_checkbox.type = "checkbox";
     new_list_checkbox.id = checkbox_label_id;
 
@@ -329,7 +377,7 @@ function list_value(note_id){
     for(let i=0; i < note_book.length; i++){
         if(note_id === note_book[i].id){
             note_book[i].list.push({
-                list_text : list_val,
+                list_string : list_val,
                 checked : false
             });
             console.log("===");
@@ -340,6 +388,7 @@ function list_value(note_id){
 
     save_note(note_book);
 }
+
 //  Allows you to use Text (Default)
 function use_text(){
     console.log("---");
