@@ -142,22 +142,41 @@ function render_note(){
     const list_container = document.createElement("div");
     
     //  Checks whether an its an array or not to avoid an error
-    if(Array.isArray(note.list)){
-        note.list.forEach(list => {
-            list_checkbox = document.createElement("input");
-            list_text = document.createElement("label");
 
-            list_text.htmlFor = `list-${note.id}`;
-            list_text.textContent = list.list_string;
+    if(Array.isArray(note.list)){
+        //  An index to make all the ids of each list unique
+        let list_index = 0;
+        note.list.forEach(list_element => {
+            list_index += 1;
+            let checkbox_label_id = `list-${note.id}-list-number${list_index}`
+            
+            //  Stores a pair of checkbox-list
+            const list_unit = document.createElement("ul");
+            //  An input in the form of checkbox
+            const list_checkbox = document.createElement("input");
+            //  Label which to be connected to an input
+            const list_text = document.createElement("label");
+
+            list_unit.style.display = "block";
+            list_unit.classList.add("list-block");
+
+            list_checkbox.classList.add("list-element")
+            list_text.htmlFor = checkbox_label_id
+            list_text.textContent = list_element.list_string;
 
             list_checkbox.classList.add("list-element")
             list_checkbox.type = "checkbox";
-            list_checkbox.id = `list-${note.id}`;
-            list_checkbox.checked = list.checked;
+            list_checkbox.id = checkbox_label_id
+            list_checkbox.checked = list_element.checked;
 
-            list_container.appendChild(list_checkbox);
-            list_container.appendChild(list_text);
+            list_unit.appendChild(list_checkbox);
+            list_unit.appendChild(list_text);
+
+            list_container.appendChild(list_unit);
         })
+
+        //  Resetting the index
+        list_index = 0;
     }
 
         new_section.classList.add("pages");
@@ -169,29 +188,30 @@ function render_note(){
 
 //  Adds a new button to the side bar
 function render_new_button(){
-        note_book = load_notes();
+    const last_note= note_book[note_book.length - 1];
+    //  Making a new button in order to select the note edit it 
+    const new_li = document.createElement("li");
 
-        //  Making a new button in order to select the note edit it 
-        const new_li = document.createElement("li");
+    new_li.innerHTML = `
+        <button data-note-id ="${last_note.id}">${last_note.title}</button>
+    `;    
 
-        new_li.innerHTML = `
-            <button data-note-id ="${note_book[note_book.length - 1].id}">${note_book[note_book.length - 1].title}</button>
-        `;    
-
-        new_li.classList.add("nav-options");
-        new_li.classList.add("title-button");
-        navigation_element.appendChild(new_li);  
+    new_li.classList.add("nav-options");
+    new_li.classList.add("title-button");
+    navigation_element.appendChild(new_li);  
 }
 //  Adds a new page to the main screen
 function render_new_page(){
-    note_book = load_notes();
+
+    const last_note= note_book[note_book.length - 1];
+
     const new_section = document.createElement("section");
             // Displaying the data with their respective tags
     new_section.innerHTML = `
-        <h2 id="${note_book[note_book.length - 1].id}" class= "title">${note_book[note_book.length - 1].title}</h2> 
-        <p id="${note_book[note_book.length - 1].id}" class= "content">${note_book[note_book.length - 1].content}</p>
+        <h2 id="${last_note.id}" class= "title">${last_note.title}</h2> 
+        <p id="${last_note.id}" class= "content">${last_note.content}</p>
 
-       <div data-note-id = "${note_book[note_book.length - 1].id}" class="page">
+       <div data-note-id = "${last_note.id}" class="page">
             <button class="page-options" data-action = "list" >List</button>
             <button class="page-options" data-action = "text" >Text</button>
             <button class="page-options" data-action = "edit" >Edit</button>
@@ -199,8 +219,44 @@ function render_new_page(){
         </div>
     `;
 
+    const list_container = document.createElement("div");
+    
+    if(Array.isArray(last_note.list)){
+        let list_index = 0;
+        last_note.list.forEach(list_element => {
+            list_index += 1;
+            let checkbox_label_id = `list-${last_note.id}-list-number${list_index}`;
+
+            //  Stores a pair of checkbox-list
+            const list_unit = document.createElement("ul");
+            //  An input in the form of checkbox
+            const list_checkbox = document.createElement("input");
+            //  Label which to be connected to an input
+            const list_text = document.createElement("label");
+            list_unit.style.display = "block";
+            list_unit.classList.add("list-block");
+
+            list_checkbox.classList.add("list-element")
+            list_text.htmlFor = checkbox_label_id
+            list_text.textContent = list_element.list_string;
+
+            list_checkbox.classList.add("list-element")
+            list_checkbox.type = "checkbox";
+            list_checkbox.id = checkbox_label_id
+            list_checkbox.checked = list_element.checked;
+
+            list_unit.appendChild(list_checkbox);
+            list_unit.appendChild(list_text);
+
+            list_container.appendChild(list_unit);
+        })
+
+        list_index = 0;
+    }
+
+
     new_section.classList.add("pages");
-    new_section.id = note_book[note_book.length - 1].id;
+    new_section.id = last_note.id;
     pages_container.appendChild(new_section); 
 }
 
@@ -224,21 +280,36 @@ function render_page(note){
     const list_container = document.createElement("div");
     
     if(Array.isArray(note.list)){
-        note.list.forEach(list => {
-            list_checkbox = document.createElement("input");
-            list_text = document.createElement("label");
+        let list_index = 0;
+        note.list.forEach(list_element => {
+            list_index += 1;
+            let checkbox_label_id = `list-${note.id}-list-number${list_index}`;
+
+            //  Stores a pair of checkbox-list
+            const list_unit = document.createElement("ul");
+            //  An input in the form of checkbox
+            const list_checkbox = document.createElement("input");
+            //  Label which to be connected to an input
+            const list_text = document.createElement("label");
+            list_unit.style.display = "block";
+            list_unit.classList.add("list-block");
+
+            list_checkbox.classList.add("list-element")
+            list_text.htmlFor = checkbox_label_id
+            list_text.textContent = list_element.list_string;
 
             list_checkbox.classList.add("list-element")
             list_checkbox.type = "checkbox";
-            list_checkbox.htmlFor = `list-${note.id}`;
-            list_checkbox.checked = list.checked;
+            list_checkbox.id = checkbox_label_id
+            list_checkbox.checked = list_element.checked;
 
-            list_text.id = `list-${note.id}`;
-            list_text.textContent = list.list_string;
+            list_unit.appendChild(list_checkbox);
+            list_unit.appendChild(list_text);
 
-            list_container.appendChild(list_checkbox);
-            list_container.appendChild(list_text);
+            list_container.appendChild(list_unit);
         })
+
+        list_index = 0;
     }
 
     new_section.classList.add("pages");
@@ -284,6 +355,7 @@ pages_container.addEventListener("click", function(event){
     
 });
 
+console.log(Array.isArray(note_book), note_book);
 
 //  Makes sure that the notes which are made are visible even after refesh
 function display_note(){
@@ -350,7 +422,6 @@ function create_list(note_id){
 }
 function list_value(note_id){
     note_id = Number(note_id);
-    note_book = load_notes();
 
     const section_page = document.getElementById(String(note_id));
     const list_container = section_page.querySelector(".list-container");
