@@ -34,6 +34,7 @@ display_note();
 let is_home_page = true;    //  Default is home page;
 
 
+
 // Adds a note
 function add_note(){
     //  Makes sure to clear the inputs
@@ -65,10 +66,7 @@ function submit_note(){
         "id" : Date.now(),
         "title" : title,
         "content" : content,
-        "list" : [{
-            list_string : "Your Lists",
-            checked : true
-        }]
+        "list" : []
     }
         //Adds the new page to the array "note_book"
     note_book.push(new_page);
@@ -132,7 +130,6 @@ function render_note(){
 
         <div data-note-id = "${note.id}" class = "page">
             <button class="page-options" data-action = "list"> List</button>
-            <button class="page-options" data-action = "text" >Text</button>
             <button class="page-options" data-action = "edit" >Edit</button>
             <button class="page-options" data-action = "delete" >Delete Note</button>
         </div>
@@ -140,7 +137,7 @@ function render_note(){
     `;
     //  A div element to store all the lists
     const list_container = document.createElement("div");
-    
+    const list_unit_container = document.createElement("ul");
     //  Checks whether an its an array or not to avoid an error
 
     if(Array.isArray(note.list)){
@@ -151,7 +148,8 @@ function render_note(){
             let checkbox_label_id = `list-${note.id}-list-number${list_index}`
             
             //  Stores a pair of checkbox-list
-            const list_unit = document.createElement("ul");
+            
+            const list_unit = document.createElement("li");
             //  An input in the form of checkbox
             const list_checkbox = document.createElement("input");
             //  Label which to be connected to an input
@@ -172,7 +170,8 @@ function render_note(){
             list_unit.appendChild(list_checkbox);
             list_unit.appendChild(list_text);
 
-            list_container.appendChild(list_unit);
+            list_unit_container.appendChild(list_unit)
+            list_container.appendChild(list_unit_container);
         })
 
         //  Resetting the index
@@ -213,26 +212,28 @@ function render_new_page(){
 
        <div data-note-id = "${last_note.id}" class="page">
             <button class="page-options" data-action = "list" >List</button>
-            <button class="page-options" data-action = "text" >Text</button>
             <button class="page-options" data-action = "edit" >Edit</button>
             <button class="page-options" data-action = "delete" >Delete Note</button>
         </div>
     `;
 
     const list_container = document.createElement("div");
-    
+    const list_unit_container = document.createElement("ul");
+
     if(Array.isArray(last_note.list)){
+        //  An index to make all the ids of each list unique
         let list_index = 0;
         last_note.list.forEach(list_element => {
             list_index += 1;
-            let checkbox_label_id = `list-${last_note.id}-list-number${list_index}`;
-
+            let checkbox_label_id = `list-${last_note.id}-list-number${list_index}`
+            
             //  Stores a pair of checkbox-list
-            const list_unit = document.createElement("ul");
+            const list_unit = document.createElement("li");
             //  An input in the form of checkbox
             const list_checkbox = document.createElement("input");
             //  Label which to be connected to an input
             const list_text = document.createElement("label");
+
             list_unit.style.display = "block";
             list_unit.classList.add("list-block");
 
@@ -248,9 +249,11 @@ function render_new_page(){
             list_unit.appendChild(list_checkbox);
             list_unit.appendChild(list_text);
 
-            list_container.appendChild(list_unit);
+            list_unit_container.appendChild(list_unit)
+            list_container.appendChild(list_unit_container);
         })
 
+        //  Resetting the index
         list_index = 0;
     }
 
@@ -261,7 +264,7 @@ function render_new_page(){
 }
 
 // Renders and displays the page I want it to display
-function render_page(note){
+function render_page(note){ 
     pages_container.innerHTML = "";
    let new_section = document.createElement("section");
    
@@ -271,26 +274,29 @@ function render_page(note){
 
         <div data-note-id = "${note.id}" class = "page">
             <button class="page-options" data-action = "list"> List</button>
-            <button class="page-options" data-action = "text" >Text</button>
             <button class="page-options" data-action = "edit" >Edit</button>
             <button class="page-options" data-action = "delete" >Delete Note</button>
         </div>
     `
 
     const list_container = document.createElement("div");
-    
+    const list_unit_container = document.createElement("ul");
+
     if(Array.isArray(note.list)){
+        //  An index to make all the ids of each list unique
         let list_index = 0;
         note.list.forEach(list_element => {
             list_index += 1;
-            let checkbox_label_id = `list-${note.id}-list-number${list_index}`;
-
+            let checkbox_label_id = `list-${note.id}-list-number${list_index}`
+            
             //  Stores a pair of checkbox-list
-            const list_unit = document.createElement("ul");
+           
+            const list_unit = document.createElement("li");
             //  An input in the form of checkbox
             const list_checkbox = document.createElement("input");
             //  Label which to be connected to an input
             const list_text = document.createElement("label");
+
             list_unit.style.display = "block";
             list_unit.classList.add("list-block");
 
@@ -306,9 +312,11 @@ function render_page(note){
             list_unit.appendChild(list_checkbox);
             list_unit.appendChild(list_text);
 
-            list_container.appendChild(list_unit);
+            list_unit_container.appendChild(list_unit)
+            list_container.appendChild(list_unit_container);
         })
 
+        //  Resetting the index
         list_index = 0;
     }
 
@@ -340,15 +348,13 @@ pages_container.addEventListener("click", function(event){
 
     //  Checks the action and sends the Id to the respected function
     if(page_action == "list"){
-        use_list(page_id);
-    } else if(page_action == "text"){
-        use_text(page_id);
+        list_input(page_id);
     } else if(page_action == "edit"){
         edit_note(page_id);
     } else if(page_action == "delete"){
         confirmation(page_id);  //  This'll ask before deleting the note
     } else if(page_action == "add_list"){
-        list_value(page_id);
+        create_list(page_id);
     } else if(page_action == "cancel"){
         cancel(page_id);
     }
@@ -371,12 +377,54 @@ function display_note(){
 }
 
 //  Allows you to use Lists with checkboxes
-function use_list(note_id){
-    create_list(note_id);
+function create_list(note_id){
+
+    note_id = Number(note_id);
+
+    let list_val = list_value(note_id);
+    let checkbox_label_id = `list-${note_id}`;
+
+    const section_page = document.getElementById(String(note_id));
+    const list_element = section_page.querySelector(".input-list");
+    const list_container = section_page.querySelector(".list-container");
+    const list_unit = document.createElement("div");
+
+    list_unit.style.display = "block";
+
+    let new_list_checkbox = document.createElement("input");
+
+
+    new_list_checkbox.classList.add("list-element");
+    new_list_checkbox.type = "checkbox";
+    new_list_checkbox.id = checkbox_label_id;
+
+    let new_list = document.createElement("label");
+
+    new_list.classList.add("list-text");
+    new_list.htmlFor = checkbox_label_id;
+    new_list.textContent = list_val;
+
+    list_unit.appendChild(new_list_checkbox);
+    list_unit.appendChild(new_list);
+    list_container.appendChild(list_unit);
+
+    for(let i=0; i < note_book.length; i++){
+        if(note_id === note_book[i].id){
+            note_book[i].list.push({
+                list_string : list_val,
+                checked : false
+            });
+            console.log("===");
+            console.log("The added list is : " + list_val);
+            break;
+        }
+    }
+    list_element.value = "";
+    save_note(note_book);
 }
 
 //  Creates the list
-function create_list(note_id){
+function list_input(note_id){
 
     note_id = Number(note_id);
 
@@ -384,14 +432,13 @@ function create_list(note_id){
     console.log("The List functions is being called");
     
     const section_page = document.getElementById(String(note_id));
-
     const list_container = document.createElement("div");
     
     list_container.classList.add("list-container");
     list_container.classList.add("page");
     list_container.dataset.noteId = note_id;
+    list_container.style.display = "block";
 
-    section_page.appendChild(list_container);
 
     const input_list = document.createElement("input");
     
@@ -419,51 +466,18 @@ function create_list(note_id){
     list_container.appendChild(input_list);
     list_container.appendChild(confirm_btn);
     list_container.appendChild(cancel_btn);
+
+    section_page.appendChild(list_container);
 }
+
+//  Gets the value of the inpwut and runs 
 function list_value(note_id){
     note_id = Number(note_id);
 
     const section_page = document.getElementById(String(note_id));
-    const list_container = section_page.querySelector(".list-container");
     const list_element = section_page.querySelector(".input-list");
 
-    let list_val = list_element.value.trim();
-
-    let checkbox_label_id = `list-${note_id}`;
-    let new_list_checkbox = document.createElement("input");
-
-    new_list_checkbox.classList.add("list-element");
-    new_list_checkbox.type = "checkbox";
-    new_list_checkbox.id = checkbox_label_id;
-
-    let new_list = document.createElement("label");
-
-    new_list.classList.add("list-text");
-    new_list.htmlFor = checkbox_label_id;
-    new_list.textContent = list_val;
-
-    list_container.appendChild(new_list_checkbox);
-    list_container.appendChild(new_list);
-
-    for(let i=0; i < note_book.length; i++){
-        if(note_id === note_book[i].id){
-            note_book[i].list.push({
-                list_string : list_val,
-                checked : false
-            });
-            console.log("===");
-            console.log("The added list is : " + list_val);
-            break;
-        }
-    }
-
-    save_note(note_book);
-}
-
-//  Allows you to use Text (Default)
-function use_text(){
-    console.log("---");
-    console.log("The Text functions is being called");
+    return list_element.value.trim();
 }
 
 function confirm(note_id){
@@ -488,10 +502,12 @@ function edit_note(note_id){
 
     let title = "";
     let content = "";
+    let list = [];
     for(let i=0; i < note_book.length; i++){
         if(note_id === note_book[i].id){
             title = note_book[i].title;
             content = note_book[i].content;
+            list = note_book[i].list;
             break;
         }
     }
