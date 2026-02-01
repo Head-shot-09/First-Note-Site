@@ -46,6 +46,9 @@ function add_note(){
     cancel_content.style.display = "inline";
     title_element.style.display = "block";
     content_element.style.display = "block";
+
+    //  Gives the user the option to add list
+    
 }
 //Making the button button
 add_page.onclick = add_note;
@@ -78,6 +81,8 @@ function submit_note(){
         //  Displays the page using html elements 
     render_new_page();
     render_new_button();
+    //  
+    render_new_list();
         // Disables all the options again
     cancel_note();
     console.log(load_notes());
@@ -135,54 +140,62 @@ function render_note(){
         </div>
 
     `;
-    //  A div element to store all the lists
-    const list_container = document.createElement("div");
-    const list_unit_container = document.createElement("ul");
-    //  Checks whether an its an array or not to avoid an error
-
-    if(Array.isArray(note.list)){
-        //  An index to make all the ids of each list unique
-        let list_index = 0;
-        note.list.forEach(list_element => {
-            list_index += 1;
-            let checkbox_label_id = `list-${note.id}-list-number${list_index}`
-            
-            //  Stores a pair of checkbox-list
-            
-            const list_unit = document.createElement("li");
-            //  An input in the form of checkbox
-            const list_checkbox = document.createElement("input");
-            //  Label which to be connected to an input
-            const list_text = document.createElement("label");
-
-            list_unit.style.display = "block";
-            list_unit.classList.add("list-block");
-
-            list_checkbox.classList.add("list-element")
-            list_text.htmlFor = checkbox_label_id
-            list_text.textContent = list_element.list_string;
-
-            list_checkbox.classList.add("list-element")
-            list_checkbox.type = "checkbox";
-            list_checkbox.id = checkbox_label_id
-            list_checkbox.checked = list_element.checked;
-
-            list_unit.appendChild(list_checkbox);
-            list_unit.appendChild(list_text);
-
-            list_unit_container.appendChild(list_unit)
-            list_container.appendChild(list_unit_container);
-        })
-
-        //  Resetting the index
-        list_index = 0;
-    }
-
+    
         new_section.classList.add("pages");
         new_section.id = note.id;
-        new_section.appendChild(list_container);
         pages_container.appendChild(new_section); 
     })
+}
+// Renders all of your list that you saved..
+function render_list(){
+    note_book.forEach(note => {
+        const new_section = document.getElementById(String(note.id));
+        //  A div element to store all the lists
+        const list_container = document.createElement("div");
+        const list_unit_container = document.createElement("ul");
+        //  Checks whether an its an array or not to avoid an error
+
+        if(Array.isArray(note.list)){
+            //  An index to make all the ids of each list unique
+            let list_index = 0;
+            note.list.forEach(list_element => {
+                list_index += 1;
+                let checkbox_label_id = `list-${note.id}-list-number${list_index}`
+                
+                //  Stores a pair of checkbox-list
+                
+                const list_unit = document.createElement("li");
+                //  An input in the form of checkbox
+                const list_checkbox = document.createElement("input");
+                //  Label which to be connected to an input
+                const list_text = document.createElement("label");
+
+                list_unit.style.display = "block";
+                list_unit.classList.add("list-block");
+
+                list_checkbox.classList.add("list-element")
+                list_text.htmlFor = checkbox_label_id
+                list_text.textContent = list_element.list_string;
+
+                list_checkbox.classList.add("list-element")
+                list_checkbox.type = "checkbox";
+                list_checkbox.id = checkbox_label_id
+                list_checkbox.checked = list_element.checked;
+
+                list_unit.appendChild(list_checkbox);
+                list_unit.appendChild(list_text);
+
+                list_unit_container.appendChild(list_unit)
+                list_container.appendChild(list_unit_container);
+            })
+
+            //  Resetting the index
+            list_index = 0;
+        }
+
+        new_section.appendChild(list_container);
+    })
+    
 }
 
 //  Adds a new button to the side bar
@@ -262,6 +275,56 @@ function render_new_page(){
     new_section.id = last_note.id;
     pages_container.appendChild(new_section); 
 }
+//  Adds a new list to the main screen
+function render_new_list(){
+    const last_note= note_book[note_book.length - 1];
+    const new_section = document.getElementById(String(last_note.id));
+
+     //  A div element to store all the lists
+    const list_container = document.createElement("div");
+    const list_unit_container = document.createElement("ul");
+    //  Checks whether an its an array or not to avoid an error
+
+    if(Array.isArray(last_note.list)){
+        //  An index to make all the ids of each list unique
+        let list_index = 0;
+        last_note.list.forEach(list_element => {
+            list_index += 1;
+            let checkbox_label_id = `list-${last_note.id}-list-number${list_index}`
+            
+            //  Stores a pair of checkbox-list
+            
+            const list_unit = document.createElement("li");
+            //  An input in the form of checkbox
+            const list_checkbox = document.createElement("input");
+            //  Label which to be connected to an input
+            const list_text = document.createElement("label");
+
+            list_unit.style.display = "block";
+            list_unit.classList.add("list-block");
+
+            list_checkbox.classList.add("list-element")
+            list_text.htmlFor = checkbox_label_id
+            list_text.textContent = list_element.list_string;
+
+            list_checkbox.classList.add("list-element")
+            list_checkbox.type = "checkbox";
+            list_checkbox.id = checkbox_label_id
+            list_checkbox.checked = list_element.checked;
+
+            list_unit.appendChild(list_checkbox);
+            list_unit.appendChild(list_text);
+
+            list_unit_container.appendChild(list_unit)
+            list_container.appendChild(list_unit_container);
+        })
+
+        //  Resetting the index
+        list_index = 0;
+    }
+
+        new_section.appendChild(list_container);
+}
 
 // Renders and displays the page I want it to display
 function render_page(note){ 
@@ -324,6 +387,54 @@ function render_page(note){
     new_section.id = note.id;
     new_section.appendChild(list_container);
     pages_container.appendChild(new_section); 
+}
+//  Renders and displays the list I want it to display
+function render_list_item(note){
+    const new_section = document.getElementById(String(note.id));
+    //  A div element to store all the lists
+    const list_container = document.createElement("div");
+    const list_unit_container = document.createElement("ul");
+    //  Checks whether an its an array or not to avoid an error
+
+    if(Array.isArray(note.list)){
+        //  An index to make all the ids of each list unique
+        let list_index = 0;
+        note.list.forEach(list_element => {
+            list_index += 1;
+            let checkbox_label_id = `list-${note.id}-list-number${list_index}`
+            
+            //  Stores a pair of checkbox-list
+            
+            const list_unit = document.createElement("li");
+            //  An input in the form of checkbox
+            const list_checkbox = document.createElement("input");
+            //  Label which to be connected to an input
+            const list_text = document.createElement("label");
+
+            list_unit.style.display = "block";
+            list_unit.classList.add("list-block");
+
+            list_checkbox.classList.add("list-element")
+            list_text.htmlFor = checkbox_label_id
+            list_text.textContent = list_element.list_string;
+
+            list_checkbox.classList.add("list-element")
+            list_checkbox.type = "checkbox";
+            list_checkbox.id = checkbox_label_id
+            list_checkbox.checked = list_element.checked;
+
+            list_unit.appendChild(list_checkbox);
+            list_unit.appendChild(list_text);
+
+            list_unit_container.appendChild(list_unit)
+            list_container.appendChild(list_unit_container);
+        })
+
+        //  Resetting the index
+        list_index = 0;
+    }
+
+    new_section.appendChild(list_container);
 }
 
 //  Uses eventListener to check which element is clicked, 
