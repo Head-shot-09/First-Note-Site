@@ -81,7 +81,7 @@ function submit_note(){
         //  Displays the page using html elements 
     render_new_page();
     render_new_button();
-    render_new_list();
+    // render_new_list();
         // Disables all the options again
     cancel_note();
     console.log(load_notes());
@@ -179,11 +179,13 @@ function render_list(){
                 list_unit.classList.add("list-block");
 
                 list_text.classList.add("list-element")
+                list_text.classList.add("list-text");
                 list_text.htmlFor = checkbox_label_id
                 list_text.dataset.noteId = note.id;
                 list_text.textContent = list_element.list_string;
 
                 list_checkbox.classList.add("list-element")
+                list_checkbox.classList.add("list-checkbox");
                 list_checkbox.type = "checkbox";
                 list_checkbox.id = checkbox_label_id
                 list_checkbox.dataset.noteId = note.id;
@@ -317,11 +319,13 @@ function render_new_list(){
             list_unit.classList.add("list-block");
 
             list_text.classList.add("list-element")
+            list_text.classList.add("list-text");
             list_text.htmlFor = checkbox_label_id
             list_text.dataset.noteId = note.id;
             list_text.textContent = list_element.list_string;
 
             list_checkbox.classList.add("list-element")
+            list_checkbox.classList.add("list-checkbox");
             list_checkbox.type = "checkbox";
             list_checkbox.id = checkbox_label_id
             list_checkbox.dataset.noteId = note.id;
@@ -357,50 +361,8 @@ function render_page(note){
         </div>
     `
 
-    const list_container = document.createElement("div");
-    const list_unit_container = document.createElement("ul");
-
-    if(Array.isArray(note.list)){
-        //  An index to make all the ids of each list unique
-        let list_index = 0;
-        note.list.forEach(list_element => {
-            list_index += 1;
-            let checkbox_label_id = `list-${note.id}-list-number${list_index}`
-            
-            //  Stores a pair of checkbox-list
-           
-            const list_unit = document.createElement("li");
-            //  An input in the form of checkbox
-            const list_checkbox = document.createElement("input");
-            //  Label which to be connected to an input
-            const list_text = document.createElement("label");
-
-            list_unit.style.display = "block";
-            list_unit.classList.add("list-block");
-
-            list_checkbox.classList.add("list-element")
-            list_text.htmlFor = checkbox_label_id
-            list_text.textContent = list_element.list_string;
-
-            list_checkbox.classList.add("list-element")
-            list_checkbox.type = "checkbox";
-            list_checkbox.id = checkbox_label_id
-            list_checkbox.checked = list_element.checked;
-
-            list_unit.appendChild(list_checkbox);
-            list_unit.appendChild(list_text);
-
-            list_unit_container.appendChild(list_unit)
-            list_container.appendChild(list_unit_container);
-        })
-
-        //  Resetting the index
-        list_index = 0;
-    }
-
     new_section.classList.add("pages");
     new_section.id = note.id;
-    new_section.appendChild(list_container);
     pages_container.appendChild(new_section); 
 }
 //  Renders and displays the list I want it to display
@@ -436,11 +398,13 @@ function render_list_item(note){
             list_unit.classList.add("list-block");
 
             list_text.classList.add("list-element")
+            list_text.classList.add("list-text");
             list_text.htmlFor = checkbox_label_id
             list_text.dataset.noteId = note.id;
             list_text.textContent = list_element.list_string;
 
             list_checkbox.classList.add("list-element")
+            list_checkbox.classList.add("list-checkbox");
             list_checkbox.type = "checkbox";
             list_checkbox.id = checkbox_label_id
             list_checkbox.dataset.noteId = note.id;
@@ -458,6 +422,7 @@ function render_list_item(note){
     }
 
     new_section.appendChild(list_container);
+    pages_container.appendChild(new_section);
 }
 
 //  Uses eventListener to check which element is clicked, 
@@ -622,27 +587,33 @@ pages_container.addEventListener("change", event => {
     }  
 
     console.log("===");
-    console.log("The clicked list is : " + event.target.closest(".list-block"));
     //  Selects the list block of which we clicked (The list element)
     const list_element = event.target.closest(".list-block");
-    const list_value_string = event.target.textContent;
+    const list_value_string = list_element.querySelector(".list-text").textContent;
     // The ID of that list, which is the same as the section or its own container
     const list_id = list_element.dataset.noteId;
     console.log("The clicked list block id is : " + list_id);
 
     const is_checked = event.target.checked;
 
-    let note_list;
     for(let i=0; i < note_book.length; i++){
+
         if(Number(list_id) === note_book[i].id){
-            note_list = note_book[i];
-        }
-        for(let j=0; j < note_list.length; j++){
-            if(note_list.list[j].list_string == list_value_string){
-                note_book[i].list[j].checked = is_checked;
-                console.log(note_book[i].list[j]);
+
+            for(let j=0; j < note_book[i].list.length; j++){
+
+                console.log(list_value_string);
+                if(note_book[i].list[j].list_string == list_value_string){
+
+                    note_book[i].list[j].checked = is_checked;
+                    console.log(note_book[i].list[j]);
+                    save_note(note_book);
+                    break;
+                }          
             }
+            break;
         }
+        
     }
 })
 
@@ -776,7 +747,9 @@ function open_main_page(note_id){
             break;
         }
     }
+    
     render_page(selected_note);
+    render_list_item(selected_note);
     let selected_section = document.getElementById(String(selected_note.id));
     selected_section.classList.remove("page");
     selected_section.classList.add("main-page");
