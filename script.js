@@ -174,6 +174,8 @@ function render_list(){
                 const list_checkbox = document.createElement("input");
                 //  Label which to be connected to an input
                 const list_text = document.createElement("label");
+                //  To delete that list
+                const list_del_btn = document.createElement("button");
 
                 list_unit.style.display = "block";
                 list_unit.classList.add("list-block");
@@ -191,8 +193,16 @@ function render_list(){
                 list_checkbox.dataset.noteId = note.id;
                 list_checkbox.checked = list_element.checked;
 
+                list_del_btn.classList.add("list-element");
+                list_del_btn.classList.add("list-del-btn");
+                list_del_btn.textContent = "x";
+                list_del_btn.name = "List delete";
+                list_del_btn.dataset.noteId = note.id;
+                list_del_btn.dataset.action = "delete-list";
+
                 list_unit.appendChild(list_checkbox);
                 list_unit.appendChild(list_text);
+                list_unit.appendChild(list_del_btn);
 
                 list_unit_container.appendChild(list_unit)
                 list_container.appendChild(list_unit_container);
@@ -315,6 +325,9 @@ function render_new_list(){
             //  Label which to be connected to an input
             const list_text = document.createElement("label");
 
+            //  To delete that list
+            const list_del_btn = document.createElement("button");
+
             list_unit.style.display = "block";
             list_unit.classList.add("list-block");
 
@@ -331,8 +344,16 @@ function render_new_list(){
             list_checkbox.dataset.noteId = note.id;
             list_checkbox.checked = list_element.checked;
 
+            list_del_btn.classList.add("list-element");
+            list_del_btn.classList.add("list-del-btn");
+            list_del_btn.textContent = "x";
+            list_del_btn.name = "List delete";
+            list_del_btn.dataset.noteId = note.id;
+            list_del_btn.dataset.action = "delete-list";
+
             list_unit.appendChild(list_checkbox);
             list_unit.appendChild(list_text);
+            list_unit.appendChild(list_del_btn);
 
             list_unit_container.appendChild(list_unit)
             list_container.appendChild(list_unit_container);
@@ -394,6 +415,9 @@ function render_list_item(note){
             //  Label which to be connected to an input
             const list_text = document.createElement("label");
 
+            //  To delete that list
+            const list_del_btn = document.createElement("button");
+
             list_unit.style.display = "block";
             list_unit.classList.add("list-block");
 
@@ -410,8 +434,16 @@ function render_list_item(note){
             list_checkbox.dataset.noteId = note.id;
             list_checkbox.checked = list_element.checked;
 
+            list_del_btn.classList.add("list-element");
+            list_del_btn.classList.add("list-del-btn");
+            list_del_btn.textContent = "x";
+            list_del_btn.name = "List delete";
+            list_del_btn.dataset.noteId = note.id;
+            list_del_btn.dataset.action = "delete-list";
+
             list_unit.appendChild(list_checkbox);
             list_unit.appendChild(list_text);
+            list_unit.appendChild(list_del_btn);
 
             list_unit_container.appendChild(list_unit)
             list_container.appendChild(list_unit_container);
@@ -587,14 +619,17 @@ pages_container.addEventListener("change", event => {
     }  
 
     console.log("===");
+    const is_checked = event.target.checked;
     //  Selects the list block of which we clicked (The list element)
     const list_element = event.target.closest(".list-block");
     const list_value_string = list_element.querySelector(".list-text").textContent;
+
     // The ID of that list, which is the same as the section or its own container
     const list_id = list_element.dataset.noteId;
+    
     console.log("The clicked list block id is : " + list_id);
 
-    const is_checked = event.target.checked;
+    //  Loops through the elements of note_book and then the all the elements of each list array to find the changed list and update it.
 
     for(let i=0; i < note_book.length; i++){
 
@@ -614,6 +649,32 @@ pages_container.addEventListener("change", event => {
             break;
         }
         
+    }
+})
+
+pages_container.addEventListener("click", event =>{
+    if(!event.target.classList.contains("list-element")){
+        return;
+    }
+    console.log("===");
+    console.log("The list to be delted is : " + event.target);
+    const list_element = event.target.closest(".list-block");
+    const list_value_string = list_element.querySelector(".list-text").textContent;
+    const list_id = list_element.dataset.noteId;
+    const list_action = event.target.dataset.action;
+
+    if(list_action == "delete-list"){
+        for(let i=0; i < note_book.length; i++){
+            if(Number(list_id) === note_book[i].id){
+                note_book[i].list = note_book[i].list.filter(function(list_item) {
+                    console.log(list_item.list_string)
+                    return list_item.list_string != list_value_string;
+                })
+                save_note(note_book);
+                display_note();
+                break;
+            }
+        }
     }
 })
 
