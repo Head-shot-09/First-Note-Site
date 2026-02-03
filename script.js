@@ -1,6 +1,5 @@
 // The button to add a page and Take the user input
 const add_page = document.getElementById("plus-page");
-const add_list = document.getElementById("add-list");
 const submit_content = document.getElementById("submit");
 const cancel_content = document.getElementById("cancel");
 
@@ -16,20 +15,18 @@ const note_container = document.getElementById("note-container");
 //  User input, both title , its content and more navigation
 const title_element = document.getElementById("title-input"); 
 const content_element = document.getElementById("user-input"); 
-const user_list_element = document.getElementById("list-input");
 const navigation_element = document.getElementById("home-nav");
 
 //  Hides the options until the add page button is pressed 
 title_element.style.display = "none";
 content_element.style.display = "none";
-user_list_element.style.display = "none";
 submit_content.style.display = "none";
 cancel_content.style.display = "none";
-add_list.style.display = "none";
 
 //  Main note block, stores all of the notes in local storage.
 let note_book = load_notes();
 console.log(load_notes());
+console.log(Array.isArray(note_book), note_book);
 
 //  Renders the existing notes  (latest page and all the buttons) if they exist
 display_note();
@@ -42,21 +39,17 @@ function add_note(){
     //  Makes sure to clear the inputs
     title_element.value = "";
     content_element.value = "";
-    user_list_element.value = "";
 
     //  Showes all the options for note making 
     submit_content.style.display = "inline";
     cancel_content.style.display = "inline";
-    add_list.style.display = "inline";
+
     title_element.style.display = "block";
     content_element.style.display = "block";
-    user_list_element.style.display = "inline";
 
     //  Gives the user the option to add list
     
 }
-//Making the button button
-add_page.onclick = add_note;
 
 // Takes the value from the title input and content textarea 
 function submit_note(){
@@ -86,7 +79,6 @@ function submit_note(){
         //  Displays the page using html elements 
     render_new_page();
     render_new_button();
-    list_input(Date.now());
         // Disables all the options again
     cancel_note();
     console.log(load_notes());
@@ -109,6 +101,7 @@ function cancel_note(){
 //  Button buttoning
 cancel_content.onclick = cancel_note;
 submit_content.onclick = submit_note;
+add_page.onclick = add_note;
 
 // Renders the buttons each note on the side for easier access
 function render_button(){
@@ -462,42 +455,6 @@ function render_list_item(note){
     pages_container.appendChild(new_section);
 }
 
-//  Uses eventListener to check which element is clicked, 
-//  checks the action of the button from element, if it matches the note id is send to the function to perform its task
-//  Ex. user clicks the button "delete" : the "page" finds from which note its taken,
-//  the "pageid " finds the id of that Page, 
-//  the "pageacion" finds what action does the clicked button do.
-//  and finally we use if to send that Id to the respected function.
-pages_container.addEventListener("click", function(event){ 
-
-    if (!event.target.classList.contains("page-options")) {
-        return;
-    }
-    console.log(event.target);
-    //  Assinging the variables
-    const page = event.target.closest(".page");
-    const page_id = page.dataset.noteId;
-    const page_action = event.target.dataset.action;
-
-    console.log("The clicked noteId is : " + page_id);
-    console.log("The action of the page is : " + page_action);
-
-    //  Checks the action and sends the Id to the respected function
-    if(page_action == "list"){
-        list_input(page_id);
-    } else if(page_action == "edit"){
-        edit_note(page_id);
-    } else if(page_action == "delete"){
-        confirmation(page_id);  //  This'll ask before deleting the note
-    } else if(page_action == "add_list"){
-        create_list(page_id);
-    } else if(page_action == "cancel"){
-        cancel(page_id);
-    }
-    
-});
-
-console.log(Array.isArray(note_book), note_book);
 
 //  Makes sure that the notes which are made are visible even after refesh
 function display_note(){
@@ -607,52 +564,6 @@ function list_input(note_id){
     section_page.appendChild(list_container);
 }
 
-function list_input_spot(note_id){
-    note_id = Number(note_id);
-
-    console.log("---");
-    console.log("The List functions is being called");
-    
-    const section_page = document.getElementById(String(note_id));
-    const list_container = document.createElement("div");
-    
-    list_container.classList.add("list-container");
-    list_container.classList.add("page");
-    list_container.dataset.noteId = note_id;
-    list_container.style.display = "block";
-
-
-    const input_list = document.createElement("input");
-    
-    input_list.classList.add("input-list");
-    input_list.type = "text";
-    input_list.placeholder = "Add a list..";
-    input_list.dataset.noteId = note_id;
-
-    const confirm_btn = document.createElement("button");
-
-    confirm_btn.classList.add("list-button");
-    confirm_btn.classList.add("page-options");
-    confirm_btn.textContent = "Add";
-    confirm_btn.dataset.noteId = note_id;
-    confirm_btn.dataset.action = "add_list";
-
-    const cancel_btn = document.createElement("button");
-
-    cancel_btn.classList.add("list-button");
-    cancel_btn.classList.add("page-options");
-    cancel_btn.textContent = "Cancel";
-    cancel_btn.dataset.noteId = note_id;
-    cancel_btn.dataset.action = "cancel";
-
-    list_container.appendChild(input_list);
-    list_container.appendChild(confirm_btn);
-    list_container.appendChild(cancel_btn);
-
-    section_page.appendChild(list_container);
-}
-
-
 //  Gets the value of the inpwut and runs 
 function list_value(note_id){
     note_id = Number(note_id);
@@ -663,6 +574,151 @@ function list_value(note_id){
     return list_element.value.trim();
 }
  
+
+//  Cancels whatever's going on and comes back to home
+function cancel(note_id){
+    if(is_home_page){
+        home();
+    } else {
+        open_main_page(note_id);
+    }
+}
+
+//  To edit an already existing note
+function edit_note(note_id){
+    alert("Sorry, I cant save your lists, make em again.");
+    //  The note_id is a string So
+    note_id = Number(note_id);
+    console.log("---");
+    console.log("The Edit functions is being called");
+
+    let title = "";
+    let content = "";
+    let list = [];
+    for(let i=0; i < note_book.length; i++){
+        if(note_id === note_book[i].id){
+            title = note_book[i].title;
+            content = note_book[i].content;
+            list = note_book[i].list;
+            break;
+        }
+    }
+    console.log("The title of the page to be editied :" + title );
+    //  Showes all the options for note editing except cancel
+    submit_content.style.display = "inline";
+    title_element.style.display = "block";
+    content_element.style.display = "block";
+
+    //  Old title and content already loaded
+    title_element.value = title;
+    content_element.value = content;
+    delete_note(note_id);
+} 
+//  Confirmation Message before deleting 
+function confirmation(note_id){
+    alert("The whole note will be deleted");
+    error_msg.textContent = "the Confirmation function isn't finished";
+    delete_note(note_id);
+}
+
+//  To delete a selected note 
+function delete_note(note_id){
+
+    note_id = Number(note_id);
+    console.log("---");
+    console.log("The Delete functions is being called");
+    
+    note_book = note_book.filter(function(note){
+        return note.id !== note_id;
+    })
+    
+    save_note(note_book);
+    display_note();
+    console.log(load_notes());
+}   
+
+// Loads the notes
+function load_notes(){
+    return JSON.parse(localStorage.getItem("notes")) || [];
+}
+
+// Saves the notes
+function save_note(notes){
+    return localStorage.setItem("notes", JSON.stringify(notes));
+}
+
+//  Home
+function home(note_id){
+    if(!note_id){
+        is_home_page = true;
+    }
+    display_note();   
+}
+
+//  To open a selected note 
+function open_main_page(note_id){
+    //  note_id is a string 
+    note_id = Number(note_id);
+    let selected_note;
+    console.log("---");
+    console.log("Opening the page");
+
+    is_home_page = false;    //  In a selected note
+
+    //  Clears the whole display
+    pages_container.innerHTML = "";
+    
+    // Renders the selected note
+    for(let i=0; i < note_book.length; i++){
+        if(note_id === note_book[i].id) {
+           selected_note = note_book[i];
+            break;
+        }
+    }
+    
+    render_page(selected_note);
+    render_list_item(selected_note);
+    let selected_section = document.getElementById(String(selected_note.id));
+    selected_section.classList.remove("page");
+    selected_section.classList.add("main-page");
+
+}
+
+//  Uses eventListener to check which element is clicked, 
+//  checks the action of the button from element, if it matches the note id is send to the function to perform its task
+//  Ex. user clicks the button "delete" : the "page" finds from which note its taken,
+//  the "pageid " finds the id of that Page, 
+//  the "pageacion" finds what action does the clicked button do.
+//  and finally we use if to send that Id to the respected function.
+pages_container.addEventListener("click", function(event){ 
+
+    if (!event.target.classList.contains("page-options")) {
+        return;
+    }
+    console.log(event.target);
+    //  Assinging the variables
+    const page = event.target.closest(".page");
+    const page_id = page.dataset.noteId;
+    const page_action = event.target.dataset.action;
+
+    console.log("The clicked noteId is : " + page_id);
+    console.log("The action of the page is : " + page_action);
+
+    //  Checks the action and sends the Id to the respected function
+    if(page_action == "list"){
+        list_input(page_id);
+    } else if(page_action == "edit"){
+        edit_note(page_id);
+    } else if(page_action == "delete"){
+        confirmation(page_id);  //  This'll ask before deleting the note
+    } else if(page_action == "add_list"){
+        create_list(page_id);
+    } else if(page_action == "cancel"){
+        cancel(page_id);
+    }
+    
+});
+
 pages_container.addEventListener("change", event => {
     //  checks whether the "change" happened in the list container or not
     if(!event.target.classList.contains("list-element")){
@@ -729,79 +785,6 @@ pages_container.addEventListener("click", event =>{
     }
 })
 
-//  Cancels whatever's going on and comes back to home
-function cancel(note_id){
-    if(is_home_page){
-        home();
-    } else {
-        open_main_page(note_id);
-    }
-}
-
-//  To edit an already existing note
-function edit_note(note_id){
-    //  The note_id is a string So
-    note_id = Number(note_id);
-    console.log("---");
-    console.log("The Edit functions is being called");
-
-    let title = "";
-    let content = "";
-    let list = [];
-    for(let i=0; i < note_book.length; i++){
-        if(note_id === note_book[i].id){
-            title = note_book[i].title;
-            content = note_book[i].content;
-            list = note_book[i].list;
-            break;
-        }
-    }
-    console.log("The title of the page to be editied :" + title );
-    //  Showes all the options for note editing except cancel
-    submit_content.style.display = "inline";
-    title_element.style.display = "block";
-    content_element.style.display = "block";
-
-    //  Old title and content already loaded
-    title_element.value = title;
-    content_element.value = content;
-    
-    //  Deletes the note and removes it from display
-    delete_note(note_id);
-}
-
-//  Confirmation Message before deleting 
-function confirmation(note_id){
-    error_msg.textContent = "the Confirmation function isn't finished";
-    delete_note(note_id);
-}
-
-//  To delete a selected note 
-function delete_note(note_id){
-
-    note_id = Number(note_id);
-    console.log("---");
-    console.log("The Delete functions is being called");
-    
-    note_book = note_book.filter(function(note){
-        return note.id !== note_id;
-    })
-    
-    save_note(note_book);
-    display_note();
-    console.log(load_notes());
-}   
-
-// Loads the notes
-function load_notes(){
-    return JSON.parse(localStorage.getItem("notes")) || [];
-}
-
-// Saves the notes
-function save_note(notes){
-    return localStorage.setItem("notes", JSON.stringify(notes));
-}
-
 //  To find the clicked title
 navigation_element.addEventListener("click", function(event){ 
 
@@ -829,40 +812,3 @@ navigation_element.addEventListener("click", function(event){
         home();
     }
 });
-
-//  Home
-function home(note_id){
-    if(!note_id){
-        is_home_page = true;
-    }
-    display_note();   
-}
-
-//  To open a selected note 
-function open_main_page(note_id){
-    //  note_id is a string 
-    note_id = Number(note_id);
-    let selected_note;
-    console.log("---");
-    console.log("Opening the page");
-
-    is_home_page = false;    //  In a selected note
-
-    //  Clears the whole display
-    pages_container.innerHTML = "";
-    
-    // Renders the selected note
-    for(let i=0; i < note_book.length; i++){
-        if(note_id === note_book[i].id) {
-           selected_note = note_book[i];
-            break;
-        }
-    }
-    
-    render_page(selected_note);
-    render_list_item(selected_note);
-    let selected_section = document.getElementById(String(selected_note.id));
-    selected_section.classList.remove("page");
-    selected_section.classList.add("main-page");
-
-}
