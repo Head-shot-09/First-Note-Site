@@ -1,11 +1,14 @@
 body {
-    background-color: rgb(44, 38, 38);
-    color: white;
+    background-color: #0D1B2A;
+    color: #E0E1DD;
     margin: 0;
 }
 
 header {
     text-align: center;
+    margin: 0;
+    padding: 0;
+
 }
 /* The side bar */
 
@@ -16,38 +19,101 @@ header {
 }
 
 #navigation{
-    background-color: white;
+    background-color: #0D1B2A;
+
     margin: 0;
     padding: 0;
-    width: 200px;
+
+    width: 175px;
 }
 
-/* Takes the remaining space  */
-#main {
-    flex: 1;
-}
 #navigation ul{
     margin: 0;
     padding: 0;
 }
 
 #navigation li{
-    display: block;
-    background-color: rgb(25, 131, 167);
-    width: 200px;
+    display: flex;
+    justify-content: center;
+    align-items : center;
+
+    width : 180px;
     height: 60px;
- 
-    text-align: center;
-    margin-bottom: 5px;
-    margin-top: 5px;
-}   
+    
+    border-radius : 3px;
+
+}
+
+#navigation li a {
+    display : flex;
+    justify-content: center;
+    align-items: center;
+
+    width : 170px;
+    height: 50px;
+
+    text-decoration: none;
+    font-size : 1.2em;
+    color : #778DA9;
+
+}
+
+.page-button {
+    background-color: #0D1B2A;   
+    color : #778DA9;
+    font-size : 1.2em;
+    width : 170px;
+    height: 50px;
+    border : none;
+}
+
+.main-title button {
+    background-color: #E0E1DD;
+    color: #0D1B2A;
+
+}
+
+#navigation li button :active {
+    background-color: #415A77;
+    color : #E0E1DD;
+
+    border-radius : 5px;
+    font-size : 1.3em;
+}
+
+#navigation li button:hover {
+    background-color: #415A77;
+    color : #E0E1DD;
+
+    border-radius : 5px;
+    font-size : 1.4em;
+
+    cursor: pointer;
+}
+#navigation li a:hover {
+    background-color: #415A77;
+    color : #E0E1DD;
+
+    border-radius : 5px;
+    font-size : 1.4em;
+
+    cursor: pointer;
+}
+/* Takes the remaining space  */
+#main {
+    flex: 1;
+}
+
+#note-container {
+    background-color: #1B263B;
+}
 
 .pages {
     height: 250px;
     width: 520px;
-    border: 2px solid white;
+
 }
 
 .main-page {
-    background-color: black;
+    background-color: #003049;
 }

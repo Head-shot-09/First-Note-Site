@@ -101,7 +101,6 @@ function cancel_note(){
 //  Button buttoning
 cancel_content.onclick = cancel_note;
 submit_content.onclick = submit_note;
-add_page.onclick = add_note;
 
 // Renders the buttons each note on the side for easier access
 function render_button(){
@@ -222,8 +221,9 @@ function render_new_button(){
     const new_li = document.createElement("li");
 
     new_li.innerHTML = `
-        <button data-note-id ="${last_note.id}">${last_note.title}</button>
+        <button data-note-id ="${last_note.id}" class="page-button">${last_note.title}</button>
     `;    
+    
 
     new_li.classList.add("nav-options");
     new_li.classList.add("title-button");
@@ -649,6 +649,7 @@ function save_note(notes){
 
 //  Home
 function home(note_id){
+    console.trace("home() called");
     if(!note_id){
         is_home_page = true;
     }
@@ -657,6 +658,7 @@ function home(note_id){
 
 //  To open a selected note 
 function open_main_page(note_id){
+
     //  note_id is a string 
     note_id = Number(note_id);
     let selected_note;
@@ -679,9 +681,9 @@ function open_main_page(note_id){
     render_page(selected_note);
     render_list_item(selected_note);
     let selected_section = document.getElementById(String(selected_note.id));
+    
     selected_section.classList.remove("page");
     selected_section.classList.add("main-page");
-
 }
 
 //  Uses eventListener to check which element is clicked, 
@@ -785,6 +787,14 @@ pages_container.addEventListener("click", event =>{
     }
 })
 
+//  Adds the clicked title a class for Css
+function main_title(title){
+    document.querySelectorAll(".nav-options").forEach(title_button =>{
+        title_button.classList.remove("main-title");
+    })
+    title.classList.add("main-title");
+}
+
 //  To find the clicked title
 navigation_element.addEventListener("click", function(event){ 
 
@@ -802,13 +812,17 @@ navigation_element.addEventListener("click", function(event){
 
     //  Checks the action and sends the Id to the respected function
     if(button_action == "main-page"){
+        main_title(event.target.closest(".title-button"));
         open_main_page(button_id);
     } else if(button_action == "add-page"){
+
+        main_title(event.target.closest(".nav-options"));
         add_note();
     } else if(button_action == "to-settings"){
         console.log("---");
         console.log("You are going to settings now");
     } else if(button_action == "go-home"){
+        main_title(event.target.closest(".nav-options"));
         home();
     }
 });
