@@ -7,14 +7,6 @@
     <title>Notes</title>
 </head>
 <body>  
- 
-    <!--
-    Add new Pages
-    configure text
-    Save and discard 
-
-    Lists options -->
-
     <!-- Main Header -->
     <header id="header">
         <h1>Your Notes</h1>
@@ -44,11 +36,22 @@
         <main id="main">
             <div id="note-container">
 
-                <label id="input-label"><input id="title-input" type="text" placeholder="Enter a title.." ></label>
-                <textarea id="user-input" rows="10" cols="50" placeholder="Enter a note.." ></textarea>
+                <div id="user-input">
+                    <input id="title-input" type="text" placeholder="Enter a title.." >
+                    <textarea id="user-input" rows="10" cols="50" placeholder="Enter a note.." ></textarea>
+
+                    <div id="list-box">
+                        <input id="list-input" type="text" placeHolder="Make a new list..">
+                        <button id="add-list">Add</button>
+                    </div>
+                    
+                    <div id="user-options">
+                        <button id="submit" >Save</button>
+                        <button id="cancel">Cancel</button>
+                    </div>
+                </div>
+
                 <p id="error-label"></p>
-                <button id="submit" >Save</button>
-                <button id="cancel">Cancel</button>
 
                 <div id="pages-container"></div>
             </div>

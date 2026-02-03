@@ -1,5 +1,6 @@
 // The button to add a page and Take the user input
 const add_page = document.getElementById("plus-page");
+const add_list = document.getElementById("add-list");
 const submit_content = document.getElementById("submit");
 const cancel_content = document.getElementById("cancel");
 
@@ -15,13 +16,16 @@ const note_container = document.getElementById("note-container");
 //  User input, both title , its content and more navigation
 const title_element = document.getElementById("title-input"); 
 const content_element = document.getElementById("user-input"); 
+const user_list_element = document.getElementById("list-input");
 const navigation_element = document.getElementById("home-nav");
 
 //  Hides the options until the add page button is pressed 
 title_element.style.display = "none";
 content_element.style.display = "none";
+user_list_element.style.display = "none";
 submit_content.style.display = "none";
 cancel_content.style.display = "none";
+add_list.style.display = "none";
 
 //  Main note block, stores all of the notes in local storage.
 let note_book = load_notes();
@@ -33,19 +37,20 @@ display_note();
 //  Checks if we in the home page or in a selected note
 let is_home_page = true;    //  Default is home page;
 
-
-
 // Adds a note
 function add_note(){
     //  Makes sure to clear the inputs
     title_element.value = "";
     content_element.value = "";
+    user_list_element.value = "";
 
     //  Showes all the options for note making 
     submit_content.style.display = "inline";
     cancel_content.style.display = "inline";
+    add_list.style.display = "inline";
     title_element.style.display = "block";
     content_element.style.display = "block";
+    user_list_element.style.display = "inline";
 
     //  Gives the user the option to add list
     
@@ -81,7 +86,7 @@ function submit_note(){
         //  Displays the page using html elements 
     render_new_page();
     render_new_button();
-    // render_new_list();
+    list_input(Date.now());
         // Disables all the options again
     cancel_note();
     console.log(load_notes());
@@ -602,6 +607,52 @@ function list_input(note_id){
     section_page.appendChild(list_container);
 }
 
+function list_input_spot(note_id){
+    note_id = Number(note_id);
+
+    console.log("---");
+    console.log("The List functions is being called");
+    
+    const section_page = document.getElementById(String(note_id));
+    const list_container = document.createElement("div");
+    
+    list_container.classList.add("list-container");
+    list_container.classList.add("page");
+    list_container.dataset.noteId = note_id;
+    list_container.style.display = "block";
+
+
+    const input_list = document.createElement("input");
+    
+    input_list.classList.add("input-list");
+    input_list.type = "text";
+    input_list.placeholder = "Add a list..";
+    input_list.dataset.noteId = note_id;
+
+    const confirm_btn = document.createElement("button");
+
+    confirm_btn.classList.add("list-button");
+    confirm_btn.classList.add("page-options");
+    confirm_btn.textContent = "Add";
+    confirm_btn.dataset.noteId = note_id;
+    confirm_btn.dataset.action = "add_list";
+
+    const cancel_btn = document.createElement("button");
+
+    cancel_btn.classList.add("list-button");
+    cancel_btn.classList.add("page-options");
+    cancel_btn.textContent = "Cancel";
+    cancel_btn.dataset.noteId = note_id;
+    cancel_btn.dataset.action = "cancel";
+
+    list_container.appendChild(input_list);
+    list_container.appendChild(confirm_btn);
+    list_container.appendChild(cancel_btn);
+
+    section_page.appendChild(list_container);
+}
+
+
 //  Gets the value of the inpwut and runs 
 function list_value(note_id){
     note_id = Number(note_id);
@@ -706,9 +757,8 @@ function edit_note(note_id){
         }
     }
     console.log("The title of the page to be editied :" + title );
-    //  Showes all the options for note editing
+    //  Showes all the options for note editing except cancel
     submit_content.style.display = "inline";
-    cancel_content.style.display = "inline";
     title_element.style.display = "block";
     content_element.style.display = "block";
 
