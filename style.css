@@ -5,10 +5,13 @@ body {
 }
 
 header {
+    background-color: #415A77;
     text-align: center;
-    margin: 0;
-    padding: 0;
 
+}
+
+footer {
+    background-color: #415A77;
 }
 /* The side bar */
 
@@ -99,19 +102,69 @@ header {
 
     cursor: pointer;
 }
+    /* The pages */
 /* Takes the remaining space  */
 #main {
     flex: 1;
 }
 
-#note-container {
-    background-color: #1B263B;
+
+#pages-container {
+    display : grid;
+    place-items: center;
+
+    gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+
 }
 
 .pages {
-    height: 250px;
-    width: 520px;
+    width: 300px;
+    height: 280px;
 
+    background-color: #1B263B;
+
+    border : 1px solid white;
+    border-radius: 20px;
+
+    text-align: center;
+
+    text-shadow: 2px 1px 1px black;
+
+    
+}
+
+.pages h2 {
+    text-decoration: underline;
+    text-shadow: 1px 2px 1px rgb(47, 68, 123);
+    font-size: 1.75em;
+
+}
+
+.pages p {
+    font-size : 1.25em;
+}
+
+.page-options {
+    background-color: #219ebc;
+    color: #d8e4f4;
+
+    font-size: 1.2em;
+    border: none;
+    border-radius: 5px;
+    text-shadow: 1px 1px 1px rgb(7, 56, 117);
+
+}
+
+.page-options:hover {
+    font-size : 1.4em;
+    border-radius: 6px;
+
+    background-color: #2148bc;
+    color: #ffffff;
+
+    margin: 5px;
+    padding: 5px;
 }
 
 .main-page {
