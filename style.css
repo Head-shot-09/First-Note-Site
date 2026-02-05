@@ -4,6 +4,10 @@ body {
     margin: 0;
 }
 
+body button {
+    cursor: pointer;
+}
+
 header {
     background-color: #415A77;
     text-align: center;
@@ -106,12 +110,23 @@ footer {
 /* Takes the remaining space  */
 #main {
     flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
 }
 
+#note-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
 
 #pages-container {
+    position: relative;
+    flex: 1;
+    min-height: 0;
     display : grid;
-    place-items: center;
 
     gap: 20px;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -177,12 +192,33 @@ footer {
 .main-page {
     background-color: #003049;
 
-    grid-column: 1 / -1;
-    grid-row: 1 / -1;
+    position: absolute;
+    inset: 0;
 
+    overflow: auto;
+    white-space: normal;
     width: 100%;
     height: 100%;
     border-radius: 10px;
+}
+
+/* Show full text when viewing a note (main page)  */
+.main-page .content,
+.main-page p {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: unset;
+}
+
+.main-page .list-unit {
+    overflow: visible;
+    white-space: normal;
+    text-overflow: unset;
+}
+
+.main-page .list-text {
+    overflow: visible;
+    white-space: normal;
 }
 
     /* The list */
@@ -204,6 +240,7 @@ footer {
 .list-checkbox {
     width: 16px;
     height: 16px;
+
     accent-color: #4cc9f0;   
     cursor: pointer;
 }
@@ -218,6 +255,16 @@ footer {
     /* When checkbox is checked, that line of text will be marked with "---" */
 .list-checkbox:checked + .list-text{
     text-decoration: line-through;
+}
+
+.list-button[data-action="add_list"] {
+    background-color: #b5e48c;
+    font-size: 1em;
+    border-radius: 5px;
+    cursor: pointer;
+
+    margin: 5px;
+    text-shadow: 1px 1px 1px black;
 }
 
 .list-del-btn {
@@ -235,4 +282,23 @@ footer {
     font-size: 0.75em;
     border: 1px solid white;
 
+}
+/* The input for the list */
+.input-list {
+    
+    width: 50%;
+    height: 20px;
+    margin: 10px;
+    border-radius: 5px;
+    border: none;
+}
+
+.list-button[data-action="cancel"] {
+    background-color: #c30707;
+    font-size: 1em;
+    border-radius: 5px;
+    cursor: pointer;
+
+    margin: 5px;
+    text-shadow: 1px 1px 1px black;
 }

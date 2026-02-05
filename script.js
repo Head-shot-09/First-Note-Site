@@ -221,12 +221,13 @@ function render_new_button(){
     const new_li = document.createElement("li");
 
     new_li.innerHTML = `
-        <button data-note-id ="${last_note.id}" class="page-button">${last_note.title}</button>
+        <button data-note-id ="${last_note.id}" class="page-button" data-action="main-page">${last_note.title}</button>
     `;    
     
 
     new_li.classList.add("nav-options");
     new_li.classList.add("title-button");
+    new_li.dataset.noteId = last_note.id;
     navigation_element.appendChild(new_li);  
 }
 //  Adds a new page to the main screen
