@@ -118,20 +118,22 @@ footer {
 
 }
 
+
 .pages {
     width: 300px;
-    height: 280px;
+    height: 200px;
 
     background-color: #1B263B;
 
     border : 1px solid white;
     border-radius: 20px;
 
-    text-align: center;
 
+    text-align: center;
     text-shadow: 2px 1px 1px black;
 
-    
+    overflow: hidden;
+
 }
 
 .pages h2 {
@@ -143,7 +145,12 @@ footer {
 
 .pages p {
     font-size : 1.25em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
+
+    /* Options like Edith, Delete, List etc. */
 
 .page-options {
     background-color: #219ebc;
@@ -169,4 +176,63 @@ footer {
 
 .main-page {
     background-color: #003049;
+
+    grid-column: 1 / -1;
+    grid-row: 1 / -1;
+
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+}
+
+    /* The list */
+.list-unit {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+
+}
+
+.list-text {
+    font-size : 1.2em;
+
+    margin-left: 10px;
+    margin-right: 10px;
+    overflow: hidden;
+}
+
+.list-checkbox {
+    width: 16px;
+    height: 16px;
+    accent-color: #4cc9f0;   
+    cursor: pointer;
+}
+
+.list-checkbox:hover + .list-text{
+    width: 18px;
+    height: 18px;
+
+    border-bottom: 1px solid white;
+}
+
+    /* When checkbox is checked, that line of text will be marked with "---" */
+.list-checkbox:checked + .list-text{
+    text-decoration: line-through;
+}
+
+.list-del-btn {
+    font-size: 0.5em;
+    border: none;
+    border-radius: 4px;
+    background-color: #ee6055;
+    color: white;
+
+    text-shadow: 1px 1px 1px black;
+
+}
+
+.list-del-btn:hover{
+    font-size: 0.75em;
+    border: 1px solid white;
+
 }
