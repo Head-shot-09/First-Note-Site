@@ -174,7 +174,6 @@ function render_list(){
                 //  To delete that list
                 const list_del_btn = document.createElement("button");
 
-                list_unit.style.display = "block";
                 list_unit.classList.add("list-block");
 
                 list_text.classList.add("list-element")
@@ -327,7 +326,6 @@ function render_new_list(){
             //  To delete that list
             const list_del_btn = document.createElement("button");
 
-            list_unit.style.display = "block";
             list_unit.classList.add("list-block");
 
             list_text.classList.add("list-element")
@@ -417,7 +415,6 @@ function render_list_item(note){
             //  To delete that list
             const list_del_btn = document.createElement("button");
 
-            list_unit.style.display = "block";
             list_unit.classList.add("list-block");
 
             list_text.classList.add("list-element")
@@ -632,7 +629,7 @@ function delete_note(note_id){
     })
     
     save_note(note_book);
-    home(note_id);
+    display_note();
     console.log(load_notes());
 }   
 
