@@ -179,7 +179,7 @@ footer {
 }
 
 .page-options:hover {
-    font-size : 1.4em;
+    font-size : 1.3em;
     border-radius: 6px;
 
     background-color: #2148bc;
@@ -187,6 +187,13 @@ footer {
 
     margin: 5px;
     padding: 5px;
+}
+
+.page-options[data-action="delete"] {
+    background-color: #ff0a54;
+}
+.page-options[data-action="delete"]:hover {
+    background-color: #c31449;
 }
 
 .main-page {
@@ -258,7 +265,7 @@ footer {
 }
 
 .list-button[data-action="add_list"] {
-    background-color: #b5e48c;
+    background-color: #aaf683;
     font-size: 1em;
     border-radius: 5px;
     cursor: pointer;
@@ -271,7 +278,7 @@ footer {
     font-size: 0.5em;
     border: none;
     border-radius: 4px;
-    background-color: #ee6055;
+    background-color: #ef233c;
     color: white;
 
     text-shadow: 1px 1px 1px black;

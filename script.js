@@ -595,12 +595,10 @@ function edit_note(note_id){
 
     let title = "";
     let content = "";
-    let list = [];
     for(let i=0; i < note_book.length; i++){
         if(note_id === note_book[i].id){
             title = note_book[i].title;
             content = note_book[i].content;
-            list = note_book[i].list;
             break;
         }
     }
@@ -634,7 +632,7 @@ function delete_note(note_id){
     })
     
     save_note(note_book);
-    display_note();
+    home(note_id);
     console.log(load_notes());
 }   
 
@@ -653,8 +651,10 @@ function home(note_id){
     console.trace("home() called");
     if(!note_id){
         is_home_page = true;
+        display_note();   
+    } else {
+        open_main_page(note_id);
     }
-    display_note();   
 }
 
 //  To open a selected note 
@@ -722,6 +722,8 @@ pages_container.addEventListener("click", function(event){
     
 });
 
+//  To save the changes of checkboxes
+
 pages_container.addEventListener("change", event => {
     //  checks whether the "change" happened in the list container or not
     if(!event.target.classList.contains("list-element")){
@@ -762,6 +764,8 @@ pages_container.addEventListener("change", event => {
     }
 })
 
+//  To delete a the selected list
+
 pages_container.addEventListener("click", event =>{
     if(!event.target.classList.contains("list-element")){
         return;
@@ -781,7 +785,7 @@ pages_container.addEventListener("click", event =>{
                     return list_item.list_string != list_value_string;
                 })
                 save_note(note_book);
-                display_note();
+                home(note_book[i].id);
                 break;
             }
         }
