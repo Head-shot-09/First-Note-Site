@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Notes</title>
+</head>
+<body>  
+    <!-- Main Header -->
+    <header id="header">
+        <h1>Your Notes</h1>
+    </header>
+
+  
+
+    <div id="layout">
+            
+        <!-- Navigation Links -->
+        <nav id="navigation">
+            <ul id="home-nav" class="home-nav">
+                <li class="nav-options main-title">
+                    <button id="home" data-action="go-home" class="page-button">Home</button>
+                </li>
+                <li class="nav-options">
+                    <button id="plus-page" data-action="add-page" class="page-button"   > + Add a page </button>
+                </li>
+                <li class="nav-options">
+                    <a class="nav-links" href="/to-do-advance/settigs.html" data-action="to-settings" >Settings</a>
+                </li>
+            </ul>
+        </nav>
+
+        
+        <!-- Main Content  -->
+        <main id="main">
+            <div id="note-container">
+
+                <div id="user-input-container">
+                    
+                    <input id="title-input" type="text" placeholder="Enter a title.." >
+                    <textarea id="user-input" rows="10" cols="40" placeholder="Enter a note.." ></textarea>
+                
+                    <div id="user-options">
+                        <button id="submit" >Save</button>
+                        <button id="cancel">Cancel</button>
+                    </div>
+                </div>
+
+                <div id="pages-container"></div>
+            </div>
+            <p id="error-label"></p>
+        </main>
+    </div>
+    <!-- Main Footer  -->
+    <footer>
+        <p>This is a Footer, This goes in last</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

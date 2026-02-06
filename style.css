@@ -1,0 +1,408 @@
+body {
+    background-color: #0D1B2A;
+    color: #E0E1DD;
+    margin: 0;
+}
+
+body button {
+    cursor: pointer;
+}
+
+header {
+    background-color: #415A77;
+    text-align: center;
+
+}
+
+footer {
+    background-color: #415A77;
+}
+/* The side bar */
+
+#layout {
+    display : flex;
+    flex-direction: row;
+    min-height: 100vh;
+}
+
+#navigation{
+    background-color: #0D1B2A;
+
+    margin: 0;
+    padding: 0;
+
+    width: 175px;
+}
+
+#navigation ul{
+    margin: 0;
+    padding: 0;
+}
+
+#navigation li{
+    display: flex;
+    justify-content: center;
+    align-items : center;
+
+    width : 180px;
+    height: 60px;
+    
+    border-bottom: 1px solid white;
+    border-right: 1px solid white;
+    border-radius : 3px;
+
+}
+
+#navigation li a {
+    display : flex;
+    justify-content: center;
+    align-items: center;
+
+    width : 170px;
+    height: 50px;
+
+    text-decoration: none;
+
+    font-size : 1.2em;
+    color : #778DA9;
+
+}
+
+.page-button {
+    background-color: #0D1B2A;   
+    color : #778DA9;
+    font-size : 1.2em;
+    width : 170px;
+    height: 50px;
+    border : none;
+}
+
+.main-title button {
+    background-color: #E0E1DD;
+    color: #0D1B2A;
+
+}
+
+#navigation li button :active {
+    background-color: #415A77;
+    color : #E0E1DD;
+
+    border-radius : 5px;
+    font-size : 1.3em;
+}
+
+#navigation li button:hover {
+    background-color: #415A77;
+    color : #E0E1DD;
+
+    border-radius : 5px;
+    font-size : 1.4em;
+
+    cursor: pointer;
+}
+#navigation li a:hover {
+    background-color: #415A77;
+    color : #E0E1DD;
+
+    border-radius : 5px;
+    font-size : 1.4em;
+
+    cursor: pointer;
+}
+
+    /* User Input for both title and content */
+
+#user-input-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items:start;
+
+    margin: 10px;
+}
+#title-input {
+    flex: 1;
+    width: 330px;
+    height: 25px;
+
+    margin-bottom: 10px;
+    padding: 0;
+    
+    border: none;
+    border-radius: 5px;
+
+    font-size: 1.3em;
+    font-family: fantasy;
+}
+#user-input {
+    flex: 1;
+    margin-bottom: 10px;
+    padding: 0;
+
+    width: 330px;
+    height: 200px;
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 1.4em;
+    font-family: fantasy;
+}
+#user-options {
+    flex: 1;
+    margin-bottom: 10px;
+    display: flex;
+}
+#submit {
+    height: 30px;
+    width: 170px;
+
+    border: none;
+    border-radius: 8px;
+    background-color: #aaf683;
+    color: white;
+
+    font-size: 1.3em;
+    text-shadow: 1px 2px 1px black;
+}
+#submit:hover {
+    background-color: #82ca5f;
+    font-size: 1.4em;
+}
+#cancel {
+    height: 30px;
+    width: 170px;
+
+    border: none;
+    border-radius: 8px;
+    background-color: #ff0a54;
+    color: white;
+
+    font-size: 1.3em;
+    text-shadow: 1px 2px 1px black;
+}
+#cancel:hover {
+    background-color: #c90a43;
+    font-size: 1.4em;
+}
+
+    /* The pages */
+/* Takes the remaining space  */
+#main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+#note-container {
+    margin: 10px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+#pages-container {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    display : grid;
+
+    gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+
+}
+
+
+.pages {
+    width: 300px;
+    height: 200px;
+
+    background-color: #1B263B;
+
+    border : 1px solid white;
+    border-radius: 20px;
+
+
+    text-align: center;
+    text-shadow: 2px 1px 1px black;
+
+    overflow: hidden;
+
+}
+
+.pages h2 {
+    text-decoration: underline;
+    text-shadow: 1px 2px 1px rgb(47, 68, 123);
+    font-size: 1.75em;
+
+}
+
+.pages p {
+    font-size : 1.25em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+    /* Options like Edith, Delete, List etc. */
+
+.page-options {
+    background-color: #219ebc;
+    color: #d8e4f4;
+
+    font-size: 1.2em;
+    border: none;
+    border-radius: 5px;
+    text-shadow: 1px 1px 1px rgb(7, 56, 117);
+
+}
+
+.page-options:hover {
+    font-size : 1.3em;
+    border-radius: 6px;
+
+    background-color: #2148bc;
+    color: #ffffff;
+
+    margin: 5px;
+    padding: 5px;
+}
+
+.page-options[data-action="delete"] {
+    background-color: #ff0a54;
+}
+.page-options[data-action="delete"]:hover {
+    background-color: #c31449;
+}
+
+.main-page {
+    background-color: #003049;
+
+    position: absolute;
+    inset: 0;
+
+    overflow: auto;
+    white-space: normal;
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+}
+
+/* Show full text when viewing a note (main page)  */
+.main-page .content,
+.main-page p {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: unset;
+}
+
+.main-page .list-unit {
+    overflow: visible;
+    white-space: normal;
+    text-overflow: unset;
+}
+
+.main-page .list-text {
+    overflow: visible;
+    white-space: normal;
+}
+
+    /* The list */
+
+.list-unit-container{
+    display: flex;
+    flex-direction: column;
+}
+
+.list-unit {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+
+    display: flex;
+    flex-direction: row;
+
+    align-items: center;
+    justify-content: start;
+
+}
+
+.list-text {
+    
+    font-size : 1.2em;
+
+    margin-left: 10px;
+    margin-right: 10px;
+    overflow: hidden;
+}
+
+.list-checkbox {
+    width: 16px;
+    height: 16px;
+
+    accent-color: #4cc9f0;   
+    cursor: pointer;
+}
+
+.list-checkbox:hover + .list-text{
+
+    border-bottom: 1px solid white;
+}
+
+    /* When checkbox is checked, that line of text will be marked with "---" */
+.list-checkbox:checked + .list-text{
+    text-decoration: line-through;
+}
+
+.list-button[data-action="add_list"] {
+    background-color: #aaf683;
+    font-size: 1em;
+    border-radius: 5px;
+    cursor: pointer;
+
+    margin: 5px;
+    text-shadow: 1px 1px 1px black;
+}
+
+.list-del-btn {
+    width: 16px;
+    height: 16px;
+
+    font-size: 0.75em;
+    border: none;
+    border-radius: 4px;
+    background-color: #ef233c;
+    color: white;
+
+    text-shadow: 1px 1px 1px black;
+
+}
+
+.list-del-btn:hover{
+    width: 20px;
+    height: 20px;
+    font-size: 1em;
+    border: 1px solid white;
+
+}
+/* The input for the list */
+.input-list {
+    
+    width: 50%;
+    height: 20px;
+    margin: 10px;
+    border-radius: 5px;
+    border: none;
+}
+
+.list-button[data-action="cancel"] {
+    background-color: #c30707;
+    font-size: 1em;
+    border-radius: 5px;
+    cursor: pointer;
+
+    margin: 5px;
+    text-shadow: 1px 1px 1px black;
+}
