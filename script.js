@@ -1,38 +1,244 @@
-// The button to add a page and Take the user input
-const add_page = document.getElementById("plus-page");
-const submit_content = document.getElementById("submit");
-const cancel_content = document.getElementById("cancel");
+// ============================
+// Settings (shared on all pages)
+// ============================
+const SETTINGS_STORAGE_KEY = "app_settings_v1";
 
-//  Other Useful buttons
+function get_default_settings() {
+    return {
+        theme: "dark", // "dark" | "light"
+        accent: "blue", // "blue" | "green" | "red"
+        textSize: "medium", // "small" | "medium" | "large"
+        fontFamily: "default", // "default" | "serif" | "mono"
+        accountName: "Guest",
+    };
+}
+
+function normalize_settings(raw) {
+    const defaults = get_default_settings();
+    const safe = (raw && typeof raw === "object") ? raw : {};
+
+    const theme = (safe.theme === "light" || safe.theme === "dark") ? safe.theme : defaults.theme;
+    const accent = (safe.accent === "green" || safe.accent === "red" || safe.accent === "blue") ? safe.accent : defaults.accent;
+    const textSize = (safe.textSize === "small" || safe.textSize === "medium" || safe.textSize === "large") ? safe.textSize : defaults.textSize;
+    const fontFamily = (safe.fontFamily === "serif" || safe.fontFamily === "mono" || safe.fontFamily === "default") ? safe.fontFamily : defaults.fontFamily;
+    const accountName = (typeof safe.accountName === "string" && safe.accountName.trim() !== "")
+        ? safe.accountName.trim().slice(0, 24)
+        : defaults.accountName;
+
+    return { theme, accent, textSize, fontFamily, accountName };
+}
+
+function load_settings() {
+    try {
+        const raw = JSON.parse(localStorage.getItem(SETTINGS_STORAGE_KEY));
+        return normalize_settings(raw);
+    } catch (e) {
+        return get_default_settings();
+    }
+}
+
+function save_settings(settings) {
+    const normalized = normalize_settings(settings);
+    localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(normalized));
+    return normalized;
+}
+
+function apply_settings(settings) {
+    const normalized = normalize_settings(settings);
+    const body = document.body;
+    if (!body) return normalized;
+
+    body.classList.toggle("theme-dark", normalized.theme === "dark");
+    body.classList.toggle("theme-light", normalized.theme === "light");
+
+    body.classList.toggle("text-small", normalized.textSize === "small");
+    body.classList.toggle("text-medium", normalized.textSize === "medium");
+    body.classList.toggle("text-large", normalized.textSize === "large");
+
+    body.classList.toggle("font-default", normalized.fontFamily === "default");
+    body.classList.toggle("font-serif", normalized.fontFamily === "serif");
+    body.classList.toggle("font-mono", normalized.fontFamily === "mono");
+
+    const accent_map = {
+        blue: "#4cc9f0",
+        green: "#b5e48c",
+        red: "#ee6055",
+    };
+
+    body.style.setProperty("--accent-color", accent_map[normalized.accent] || accent_map.blue);
+
+    const accountNameEl = document.getElementById("account-name");
+    if (accountNameEl) {
+        accountNameEl.textContent = normalized.accountName || "Guest";
+    }
+
+    return normalized;
+}
+
+let app_settings = load_settings();
+app_settings = apply_settings(app_settings);
+
+// ============================
+// Notes app (index page only)
+// ============================
+
+// The button to add a page and Take the user input
+let add_page = null;
+let submit_content = null;
+let cancel_content = null;
 
 //  To display error message
-const error_msg = document.getElementById("error-label");
+let error_msg = null;
 
 //  The container of notes and all pages
-const pages_container = document.getElementById("pages-container");
-const note_container = document.getElementById("note-container");
+let pages_container = null;
+let note_container = null;
 
 //  User input, both title , its content and more navigation
-const title_element = document.getElementById("title-input"); 
-const content_element = document.getElementById("user-input"); 
-const navigation_element = document.getElementById("home-nav");
-
-//  Hides the options until the add page button is pressed 
-title_element.style.display = "none";
-content_element.style.display = "none";
-submit_content.style.display = "none";
-cancel_content.style.display = "none";
+let title_element = null;
+let content_element = null;
+let navigation_element = null;
 
 //  Main note block, stores all of the notes in local storage.
-let note_book = load_notes();
-console.log(load_notes());
-console.log(Array.isArray(note_book), note_book);
-
-//  Renders the existing notes  (latest page and all the buttons) if they exist
-display_note();
+let note_book = [];
 
 //  Checks if we in the home page or in a selected note
 let is_home_page = true;    //  Default is home page;
+
+function init_notes_page() {
+    add_page = document.getElementById("plus-page");
+    submit_content = document.getElementById("submit");
+    cancel_content = document.getElementById("cancel");
+
+    error_msg = document.getElementById("error-label");
+
+    pages_container = document.getElementById("pages-container");
+    note_container = document.getElementById("note-container");
+
+    title_element = document.getElementById("title-input");
+    content_element = document.getElementById("user-input");
+    navigation_element = document.getElementById("home-nav");
+
+    if (!pages_container || !title_element || !content_element || !submit_content || !cancel_content || !navigation_element || !error_msg) {
+        return;
+    }
+
+    //  Hides the options until the add page button is pressed
+    title_element.style.display = "none";
+    content_element.style.display = "none";
+    submit_content.style.display = "none";
+    cancel_content.style.display = "none";
+
+    //  Button buttoning
+    cancel_content.onclick = cancel_note;
+    submit_content.onclick = submit_note;
+
+    note_book = load_notes();
+    display_note();
+}
+
+if (document.getElementById("pages-container")) {
+    init_notes_page();
+}
+
+function init_settings_page() {
+    const settingsContainer = document.getElementById("settings-container");
+    if (!settingsContainer) return;
+
+    const accountNameInput = document.getElementById("settings-account-name");
+    const saveAccountBtn = document.getElementById("settings-save-account");
+    const themeRadios = document.querySelectorAll('input[name="theme"]');
+    const accentButtons = document.querySelectorAll(".accent-option");
+    const fontSelect = document.getElementById("settings-font-family");
+    const textSizeRadios = document.querySelectorAll('input[name="textSize"]');
+    const resetBtn = document.getElementById("settings-reset");
+
+    function sync_controls(settings) {
+        const s = normalize_settings(settings);
+
+        if (accountNameInput) accountNameInput.value = s.accountName || "Guest";
+
+        themeRadios.forEach(r => {
+            r.checked = (r.value === s.theme);
+        });
+
+        if (fontSelect) fontSelect.value = s.fontFamily;
+
+        textSizeRadios.forEach(r => {
+            r.checked = (r.value === s.textSize);
+        });
+
+        accentButtons.forEach(btn => {
+            btn.classList.toggle("is-active", btn.dataset.accent === s.accent);
+        });
+    }
+
+    sync_controls(app_settings);
+
+    themeRadios.forEach(radio => {
+        radio.addEventListener("change", (e) => {
+            app_settings.theme = e.target.value;
+            app_settings = apply_settings(save_settings(app_settings));
+            sync_controls(app_settings);
+        });
+    });
+
+    textSizeRadios.forEach(radio => {
+        radio.addEventListener("change", (e) => {
+            app_settings.textSize = e.target.value;
+            app_settings = apply_settings(save_settings(app_settings));
+            sync_controls(app_settings);
+        });
+    });
+
+    if (fontSelect) {
+        fontSelect.addEventListener("change", (e) => {
+            app_settings.fontFamily = e.target.value;
+            app_settings = apply_settings(save_settings(app_settings));
+            sync_controls(app_settings);
+        });
+    }
+
+    accentButtons.forEach(btn => {
+        btn.addEventListener("click", () => {
+            app_settings.accent = btn.dataset.accent || "blue";
+            app_settings = apply_settings(save_settings(app_settings));
+            sync_controls(app_settings);
+        });
+    });
+
+    function save_account_name() {
+        if (!accountNameInput) return;
+        app_settings.accountName = accountNameInput.value;
+        app_settings = apply_settings(save_settings(app_settings));
+        sync_controls(app_settings);
+    }
+
+    if (saveAccountBtn) {
+        saveAccountBtn.addEventListener("click", save_account_name);
+    }
+
+    if (accountNameInput) {
+        accountNameInput.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") {
+                e.preventDefault();
+                save_account_name();
+            }
+        });
+    }
+
+    if (resetBtn) {
+        resetBtn.addEventListener("click", () => {
+            localStorage.removeItem(SETTINGS_STORAGE_KEY);
+            app_settings = apply_settings(save_settings(get_default_settings()));
+            sync_controls(app_settings);
+        });
+    }
+}
+
+if (document.getElementById("settings-container")) {
+    init_settings_page();
+}
 
 // Adds a note
 function add_note(){
@@ -97,10 +303,6 @@ function cancel_note(){
     title_element.style.display = "none";
     content_element.style.display = "none";
 }
-
-//  Button buttoning
-cancel_content.onclick = cancel_note;
-submit_content.onclick = submit_note;
 
 // Renders the buttons each note on the side for easier access
 function render_button(){
@@ -690,6 +892,7 @@ function open_main_page(note_id){
 //  the "pageid " finds the id of that Page, 
 //  the "pageacion" finds what action does the clicked button do.
 //  and finally we use if to send that Id to the respected function.
+if (pages_container) {
 pages_container.addEventListener("click", function(event){ 
 
     if (!event.target.classList.contains("page-options")) {
@@ -788,6 +991,7 @@ pages_container.addEventListener("click", event =>{
         }
     }
 })
+}
 
 //  Adds the clicked title a class for Css
 function main_title(title){
@@ -798,6 +1002,7 @@ function main_title(title){
 }
 
 //  To find the clicked title
+if (navigation_element) {
 navigation_element.addEventListener("click", function(event){ 
 
     if (!event.target.classList.contains("page-button")) {
@@ -828,3 +1033,4 @@ navigation_element.addEventListener("click", function(event){
         home();
     }
 });
+}

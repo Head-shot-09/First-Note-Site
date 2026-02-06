@@ -8,16 +8,12 @@
 </head>
 <body>  
  
-    <!--
-    Add new Pages
-    configure text
-    Save and discard 
-
-    Lists options -->
-
-    <!-- Main Header -->
     <header id="header">
         <h1>Settings</h1>
+
+        <div id="account-info">
+            <p id="account-name">Guest</p>
+        </div>
     </header>
 
   
@@ -38,23 +34,119 @@
 
         <!-- Main Content  -->
         <main id="main">
-            <div id="configure-design">
-                <!-- Options to configure design of the site -->
-                <p>Make your Theme</p>
-                <label class="design-label">Base Color : <button class="design-button">color button</button></label>
-                <label class="design-label">Text Color :<button class="design-button">Text coloar button</button></label>
-                <label class="design-label">Font :<button class="design-button">font option button</button></label>
-                <label class="design-label">Text Size :<button class="design-button">Text size button</button></label>
+            <div id="settings-container" class="settings-container">
+
+                <section id="settings-profile" class="settings-section">
+                    <h2>Profile</h2>
+
+                    <div class="settings-row">
+                        <label class="settings-label" for="settings-account-name">Account name</label>
+                        <input id="settings-account-name" class="settings-input" type="text" placeholder="e.g. Guest, Tahas..." maxlength="24">
+                        <button id="settings-save-account" class="settings-button" type="button">Save</button>
+                    </div>
+                </section>
+
+                <section id="settings-theme" class="settings-section">
+                    <h2>Theme</h2>
+
+                    <div class="settings-row">
+                        <span class="settings-label">Mode</span>
+                        <div class="settings-group" role="radiogroup" aria-label="Theme mode">
+                            <label class="settings-choice">
+                                <input type="radio" name="theme" value="dark">
+                                Dark
+                            </label>
+                            <label class="settings-choice">
+                                <input type="radio" name="theme" value="light">
+                                Light
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="settings-row">
+                        <span class="settings-label">Accent</span>
+                        <div class="settings-group" role="group" aria-label="Accent color">
+                            <button type="button" class="accent-option" data-accent="blue">Blue</button>
+                            <button type="button" class="accent-option" data-accent="green">Green</button>
+                            <button type="button" class="accent-option" data-accent="red">Red</button>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="settings-display" class="settings-section">
+                    <h2>Display</h2>
+
+                    <div class="settings-row">
+                        <label class="settings-label" for="settings-font-family">Font</label>
+                        <select id="settings-font-family" class="settings-select">
+                            <option value="default">Default</option>
+                            <option value="serif">Serif</option>
+                            <option value="mono">Monospace</option>
+                        </select>
+                    </div>
+
+                    <div class="settings-row">
+                        <span class="settings-label">Text size</span>
+                        <div class="settings-group" role="radiogroup" aria-label="Text size">
+                            <label class="settings-choice">
+                                <input type="radio" name="textSize" value="small">
+                                Small
+                            </label>
+                            <label class="settings-choice">
+                                <input type="radio" name="textSize" value="medium">
+                                Medium
+                            </label>
+                            <label class="settings-choice">
+                                <input type="radio" name="textSize" value="large">
+                                Large
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="settings-row">
+                        <span class="settings-label">Preview</span>
+                        <div class="settings-preview" aria-label="Preview text">
+                            <p class="content">This is how your notes text will look.</p>
+                            <div class="list-unit">
+                                <input class="list-checkbox" type="checkbox" checked>
+                                <label class="list-text">A preview list item that can wrap onto multiple lines.</label>
+                                <button class="list-del-btn" type="button">x</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="settings-danger" class="settings-section">
+                    <h2>Reset</h2>
+                    <p class="settings-hint">Resets theme, font, and account name back to defaults.</p>
+                    <button id="settings-reset" class="settings-button settings-button-danger" type="button">Reset to defaults</button>
+                </section>
             </div>
            
         </main>
     </div>
-    <!-- Main Footer  -->
-    <footer></footer>
-        <p>This is a Footer, This goes in last</p>
+
+    <footer>
+        <h2>Made by Head-shot-09</h2>
+        <div id="links">
+            <a id="github-link" href="https://github.com/Head-shot-09/First-Note-Site">GitHub</a>
+            <a id="discord-link">Discord</a>
+
+            <a id="about-link">About</a>
+            <a id="contact-link">Contact</a>
+        </div>
+
+        <div id="language-select-container">
+            <select id="language-select">
+                <option value="en">English</option>
+                <option value="fr">French</option>
+            </select>
+        </div>
+
+        <p>Stores all of your notes in your browser's local storage</p>
+        <p id="copyright">© 2026 Head-shot-09. All rights reserved.</p>
     </footer>
 
     <script src="script.js"></script>
-</body>
 </body>
 </html>

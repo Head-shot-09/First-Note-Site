@@ -1,3 +1,10 @@
+:root {
+    --accent-color: #4cc9f0;
+    --app-font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    --note-content-size: 1.25em;
+    --list-text-size: 1.2em;
+}
+
 body {
     background-color: #0D1B2A;
     color: #E0E1DD;
@@ -5,6 +12,83 @@ body {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+    font-family: var(--app-font-family);
+}
+
+/* Settings-driven classes (set by script.js) */
+body.font-default {
+    --app-font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+body.font-serif {
+    --app-font-family: Georgia, "Times New Roman", Times, serif;
+}
+
+body.font-mono {
+    --app-font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+body.text-small {
+    --note-content-size: 1.1em;
+    --list-text-size: 1.05em;
+}
+
+body.text-medium {
+    --note-content-size: 1.25em;
+    --list-text-size: 1.2em;
+}
+
+body.text-large {
+    --note-content-size: 1.45em;
+    --list-text-size: 1.35em;
+}
+
+body.theme-light {
+    background-color: #f5f7fb;
+    color: #0b1220;
+}
+
+body.theme-light header,
+body.theme-light footer {
+    background-color: #cbd5e1;
+}
+
+body.theme-light #account-name {
+    background: rgba(255, 255, 255, 0.7);
+    border-color: rgba(15, 23, 42, 0.15);
+    color: #0b1220;
+}
+
+body.theme-light #search-bar input {
+    background: rgba(255, 255, 255, 0.7);
+    border-color: rgba(15, 23, 42, 0.15);
+    color: #0b1220;
+}
+
+body.theme-light #links a {
+    background: rgba(255, 255, 255, 0.6);
+    border-color: rgba(15, 23, 42, 0.15);
+    color: #0b1220;
+}
+
+body.theme-light #navigation {
+    background-color: #e2e8f0;
+}
+
+body.theme-light .page-button,
+body.theme-light #navigation li a {
+    color: #0b1220;
+}
+
+body.theme-light .page-button {
+    background-color: #e2e8f0;
+}
+
+body.theme-light .pages,
+body.theme-light .main-page {
+    background-color: rgba(255, 255, 255, 0.9);
+    border-color: rgba(15, 23, 42, 0.15);
+    text-shadow: none;
 }
 
 body button {
@@ -145,6 +229,150 @@ footer p {
 #copyright {
     font-size: 0.9rem;
     color: rgba(224, 225, 221, 0.75);
+}
+
+/* Settings page */
+.settings-container {
+    width: min(980px, 100%);
+    margin: 0 auto;
+    padding: 16px;
+}
+
+.settings-section {
+    background: rgba(27, 38, 59, 0.75);
+    border: 1px solid rgba(224, 225, 221, 0.18);
+    border-radius: 16px;
+    padding: 16px;
+    margin: 0 0 16px 0;
+}
+
+.settings-section h2 {
+    margin: 0 0 12px 0;
+    font-size: 1.25rem;
+    letter-spacing: 0.3px;
+}
+
+.settings-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 12px;
+    margin: 10px 0;
+}
+
+.settings-label {
+    min-width: 140px;
+    color: rgba(224, 225, 221, 0.9);
+}
+
+.settings-hint {
+    margin: 0 0 10px 0;
+    color: rgba(224, 225, 221, 0.8);
+}
+
+.settings-input,
+.settings-select {
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(224, 225, 221, 0.18);
+    outline: none;
+    background: rgba(13, 27, 42, 0.55);
+    color: #E0E1DD;
+}
+
+.settings-input {
+    min-width: 240px;
+    flex: 1;
+}
+
+.settings-select {
+    min-width: 240px;
+}
+
+.settings-input:focus,
+.settings-select:focus {
+    border-color: rgba(224, 225, 221, 0.35);
+    box-shadow: 0 0 0 3px rgba(76, 201, 240, 0.18);
+}
+
+.settings-group {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+}
+
+.settings-choice {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(224, 225, 221, 0.18);
+    background: rgba(13, 27, 42, 0.35);
+    cursor: pointer;
+    user-select: none;
+}
+
+.settings-choice input {
+    accent-color: var(--accent-color);
+}
+
+.settings-button {
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(224, 225, 221, 0.18);
+    background: rgba(13, 27, 42, 0.35);
+    color: #E0E1DD;
+}
+
+.settings-button:hover {
+    background: rgba(13, 27, 42, 0.55);
+    border-color: rgba(224, 225, 221, 0.3);
+}
+
+.settings-button-danger {
+    background: rgba(195, 7, 7, 0.65);
+}
+
+.settings-button-danger:hover {
+    background: rgba(195, 7, 7, 0.85);
+}
+
+.accent-option {
+    padding: 8px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(224, 225, 221, 0.18);
+    background: rgba(13, 27, 42, 0.35);
+    color: #E0E1DD;
+}
+
+.accent-option.is-active {
+    border-color: rgba(224, 225, 221, 0.45);
+    box-shadow: 0 0 0 3px rgba(224, 225, 221, 0.12);
+}
+
+.settings-preview {
+    width: min(520px, 100%);
+    padding: 12px;
+    border-radius: 14px;
+    border: 1px solid rgba(224, 225, 221, 0.18);
+    background: rgba(13, 27, 42, 0.35);
+}
+
+.settings-preview .content {
+    margin: 0 0 10px 0;
+}
+
+@media (max-width: 560px) {
+    .settings-label {
+        min-width: 100%;
+    }
+
+    .settings-input,
+    .settings-select {
+        min-width: 100%;
+    }
 }
 /* The side bar */
 
@@ -369,7 +597,7 @@ footer p {
 }
 
 .pages p {
-    font-size : 1.25em;
+    font-size : var(--note-content-size);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -378,7 +606,7 @@ footer p {
     /* Options like Edith, Delete, List etc. */
 
 .page-options {
-    background-color: #219ebc;
+    background-color: var(--accent-color);
     color: #d8e4f4;
 
     font-size: 1.2em;
@@ -391,8 +619,7 @@ footer p {
 .page-options:hover {
     font-size : 1.3em;
     border-radius: 6px;
-
-    background-color: #2148bc;
+    filter: brightness(0.95);
     color: #ffffff;
 
     margin: 5px;
@@ -453,25 +680,29 @@ footer p {
     display: flex;
     flex-direction: row;
 
-    align-items: center;
-    justify-content: start;
+    align-items: flex-start;
+    gap: 10px;
 
 }
 
 .list-text {
     
-    font-size : 1.2em;
+    flex: 1;
+    min-width: 0;
 
-    margin-left: 10px;
+    font-size : var(--list-text-size);
+
+    margin-left: 0;
     margin-right: 10px;
     overflow: hidden;
 }
 
 .list-checkbox {
+    flex-shrink: 0;
     width: 16px;
     height: 16px;
 
-    accent-color: #4cc9f0;   
+    accent-color: var(--accent-color);
     cursor: pointer;
 }
 
@@ -496,6 +727,7 @@ footer p {
 }
 
 .list-del-btn {
+    flex-shrink: 0;
     width: 16px;
     height: 16px;
 
@@ -535,3 +767,4 @@ footer p {
     margin: 5px;
     text-shadow: 1px 1px 1px black;
 }
+
